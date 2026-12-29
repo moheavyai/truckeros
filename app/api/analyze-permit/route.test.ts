@@ -1,6 +1,15 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { NextRequest } from 'next/server'
+import { NextResponse } from 'next/server'
 import { POST } from './route'
+
+const mockRequireAuth = vi.fn()
+const mockCheckRateLimit = vi.fn()
+
+vi.mock('@/lib/api-auth-rate-limit', () => ({
+  requireAuthenticatedUser: (...args: unknown[]) => mockRequireAuth(...args),
+  checkRouteAnalysisRateLimit: (...args: unknown[]) => mockCheckRateLimit(...args),
+}))
 
 const mockProcessPermitRequest = vi.fn()
 const mockSavePermitRequestForUser = vi.fn()
@@ -15,6 +24,10 @@ vi.mock('@/lib/permit-requests', () => ({
 
 describe('POST /api/analyze-permit', () => {
   beforeEach(() => {
+    mockRequireAuth.mockReset()
+    mockCheckRateLimit.mockReset()
+    mockRequireAuth.mockResolvedValue({ ok: true, user: { id: 'test-user-1' } })
+    mockCheckRateLimit.mockReturnValue(null)
     mockProcessPermitRequest.mockReset()
     mockSavePermitRequestForUser.mockReset()
     mockProcessPermitRequest.mockResolvedValue({
@@ -204,5 +217,31 @@ describe('POST /api/analyze-permit', () => {
     const savePayload = mockSavePermitRequestForUser.mock.calls[0][0]
     expect(savePayload.border_crossings).toEqual([])
     expect(savePayload.highways).toEqual([])
+  })
+})
+describe('auth and rate limiting', () => {
+  it('returns 401 when unauthenticated', async () => {
+    mockRequireAuth.mockResolvedValueOnce({
+      ok: false,
+      response: NextResponse.json({ error: 'Unauthorized' }, { status: 401 }),
+    })
+    const req = new NextRequest('http://localhost/api/test', {
+      method: 'POST',
+      body: JSON.stringify({}),
+    })
+    const res = await POST(req)
+    expect(res.status).toBe(401)
+  })
+
+  it('returns 429 when rate limited', async () => {
+    mockCheckRateLimit.mockReturnValueOnce(
+      NextResponse.json({ error: 'Too many requests' }, { status: 429 })
+    )
+    const req = new NextRequest('http://localhost/api/test', {
+      method: 'POST',
+      body: JSON.stringify({}),
+    })
+    const res = await POST(req)
+    expect(res.status).toBe(429)
   })
 })

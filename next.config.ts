@@ -1,16 +1,26 @@
 import type { NextConfig } from "next";
 
+const securityHeaders = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  {
+    key: "Permissions-Policy",
+    value: "camera=(), microphone=(), geolocation=()",
+  },
+];
+
 const nextConfig: NextConfig = {
-  // Turbopack + webpack conflict fix (this is what we needed)
   turbopack: {},
-
-  // Optional but recommended settings for Next.js 16 + React 19 + Tailwind
   reactStrictMode: true,
-
-  // If you need any custom webpack config later, you can add it here
-  // webpack: (config) => {
-  //   return config;
-  // },
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: securityHeaders,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
