@@ -31,12 +31,12 @@ import type { MemberProfile, UserRole } from '@/types/member-profile'
 
 /** Mobile-first contrast: stronger borders/text on small screens; softer from sm: up (matches permit-test / portal-assist). */
 const buttonSecondaryClass =
-  'inline-flex items-center gap-3 border border-gray-500 sm:border-gray-300 hover:bg-white px-6 py-4 rounded-xl text-base font-semibold transition-all text-gray-900'
+  'inline-flex items-center gap-3 border border-gray-500 sm:border-gray-300 hover:bg-white px-6 py-4 rounded-md text-base font-semibold transition-all text-gray-900'
 const buttonPrimaryClass =
-  'group inline-flex items-center gap-3 bg-black hover:bg-gray-900 text-white px-8 py-4 rounded-xl text-base font-semibold transition-all active:scale-[0.985]'
+  'group inline-flex items-center gap-3 bg-black hover:bg-gray-900 text-white px-8 py-4 rounded-md text-base font-semibold transition-all active:scale-[0.985]'
 const mutedTextClass = 'text-gray-600 sm:text-gray-500'
 const bodyTextClass = 'text-gray-700 sm:text-gray-600'
-const cardClass = 'bg-white border border-gray-300 sm:border-gray-200 rounded-2xl p-6'
+const cardClass = 'bg-white border border-gray-300 sm:border-gray-200 rounded-lg p-6'
 
 function firstNameFromProfile(profile: MemberProfile | null, email?: string | null): string {
   const full = profile?.driver_full_name?.trim()
@@ -364,7 +364,7 @@ export default function Dashboard() {
     welcomeTools.find((t) => t.primary) ??
     welcomeTools[0]
   const secondaryTools = welcomeTools.filter((t) => t.id !== primaryTool?.id)
-  const analysisHref = canRunRouteAnalysis({ tractorCount }) ? '/permit-test' : '/equipment'
+  const analysisHref = canRunRouteAnalysis({ tractorCount }) ? '/route-analysis' : '/equipment'
 
   const displayFirstName = firstNameFromProfile(profileSnapshot, user?.email)
   const mostRecentRequest = recentRequests[0] ?? null
@@ -381,7 +381,7 @@ export default function Dashboard() {
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
         <div className="text-center">
           {/* TruckerOS brand mark */}
-          <div className="w-14 h-14 bg-black rounded-xl flex items-center justify-center mx-auto mb-4 shadow-sm">
+          <div className="w-14 h-14 bg-black rounded-lg flex items-center justify-center mx-auto mb-4 shadow-sm">
             <span className="text-white text-3xl font-bold tracking-tighter">M</span>
           </div>
           <p className="text-gray-700 font-semibold text-lg">Checking authentication...</p>
@@ -408,7 +408,7 @@ export default function Dashboard() {
 
         {/* Incomplete setup CTAs (role-gated, honors guided dismiss) */}
         {setupCtas.length > 0 && (
-          <div className="mb-8 rounded-2xl border border-amber-200 bg-amber-50 p-5">
+          <div className="mb-8 rounded-lg border border-amber-200 bg-amber-50 p-5">
             <h2 className="font-semibold text-amber-950 tracking-tight">Finish setting up</h2>
             <p className="text-sm text-amber-900/90 mt-1">
               Complete team invites or equipment so route analysis has accurate data.
@@ -418,7 +418,7 @@ export default function Dashboard() {
                 <a
                   key={cta.href + cta.label}
                   href={cta.href}
-                  className="inline-flex items-center gap-2 rounded-xl border border-amber-400 sm:border-amber-300 bg-white px-4 py-2.5 text-sm font-semibold text-amber-950 hover:bg-amber-100 transition"
+                  className="inline-flex items-center gap-2 rounded-md border border-amber-400 sm:border-amber-300 bg-white px-4 py-2.5 text-sm font-semibold text-amber-950 hover:bg-amber-100 transition"
                 >
                   {cta.label}
                   <span className="text-amber-800 sm:text-amber-700">→</span>
@@ -516,7 +516,7 @@ export default function Dashboard() {
             role="dialog"
             aria-modal="true"
             aria-label={selectedRequest ? 'Analysis details' : 'Recent analyses'}
-            className="relative z-10 w-full sm:max-w-lg bg-white rounded-t-2xl sm:rounded-2xl shadow-xl max-h-[85vh] overflow-y-auto"
+            className="relative z-10 w-full sm:max-w-lg bg-white rounded-t-lg sm:rounded-lg shadow-xl max-h-[85vh] overflow-y-auto"
           >
             <div className="sticky top-0 bg-white border-b border-gray-200 px-5 py-4 flex items-center justify-between gap-3">
               <div>
@@ -579,13 +579,13 @@ export default function Dashboard() {
                   <div className="flex flex-col gap-2">
                     <a
                       href={`/portal-assist?requestId=${selectedRequest.id}`}
-                      className="w-full min-h-[44px] inline-flex items-center justify-center text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 rounded-xl transition"
+                      className="w-full min-h-[44px] inline-flex items-center justify-center text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 rounded-md transition"
                     >
                       Continue to Portal Assist
                     </a>
                     <a
-                      href={`/permit-test?requestId=${selectedRequest.id}&mode=review`}
-                      className="w-full min-h-[44px] inline-flex items-center justify-center text-sm font-semibold border border-gray-300 text-gray-900 hover:bg-gray-50 rounded-xl transition"
+                      href={`/route-analysis?requestId=${selectedRequest.id}&mode=review`}
+                      className="w-full min-h-[44px] inline-flex items-center justify-center text-sm font-semibold border border-gray-300 text-gray-900 hover:bg-gray-50 rounded-md transition"
                     >
                       Re-do analysis
                     </a>
@@ -604,7 +604,7 @@ export default function Dashboard() {
                         key={req.id}
                         type="button"
                         onClick={() => setSelectedRequest(req)}
-                        className="w-full text-left py-3 px-2 -mx-2 rounded-xl hover:bg-gray-50 transition-colors"
+                        className="w-full text-left py-3 px-2 -mx-2 rounded-md hover:bg-gray-50 transition-colors"
                       >
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">

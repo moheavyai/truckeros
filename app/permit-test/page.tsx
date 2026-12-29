@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useRef, useMemo } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
+import { InlineNotice, useInlineNotice } from '@/components/InlineNotice'
 import VehicleDiagram from '@/components/VehicleDiagram'
 import EscortRequirementsCard from '@/components/EscortRequirementsCard'
 import type { RigConfiguration, Tractor, Trailer } from '@/types/equipment'
@@ -465,6 +466,7 @@ function trimAxleWeightsForSubmit(
 }
 
 export default function PermitTestPage() {
+  const { notice, showNotice, clearNotice } = useInlineNotice()
   const [user, setUser] = useState<any>(null)
   const [ownOrganizationId, setOwnOrganizationId] = useState<string | null>(null)
   const [ownProfile, setOwnProfile] = useState<MemberProfile | null>(null)
@@ -1168,7 +1170,7 @@ export default function PermitTestPage() {
   function startVoiceInput(field: string) {
     const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition
     if (!SpeechRecognition) {
-      alert('Voice input is not supported in this browser. Please use Chrome, Edge, or Safari.')
+      showNotice('Voice input is not supported in this browser. Please use Chrome, Edge, or Safari.')
       return
     }
 
@@ -1692,7 +1694,7 @@ export default function PermitTestPage() {
 
   async function saveCurrentAsProfile() {
     if (!user) {
-      alert('Log in to save equipment profiles.')
+      showNotice('Log in to save equipment profiles.')
       return
     }
     const suggested = `${formData.make || 'Rig'}${formData.unitNumber ? ' #' + formData.unitNumber : ''}${formData.trailerMake ? ' + ' + formData.trailerMake : ''}`
@@ -1729,9 +1731,9 @@ export default function PermitTestPage() {
       const { error } = await supabase.from('equipment_profiles').insert(rec)
       if (error) throw error
       await loadEquipmentProfiles()
-      alert(`Saved "${name}". It will now appear in the selector for future requests.`)
+      showNotice(`Saved "${name}". It will now appear in the selector for future requests.`)
     } catch (e: any) {
-      alert('Failed to save profile: ' + (e?.message || e))
+      showNotice('Failed to save profile: ' + (e?.message || e))
     }
   }
 
@@ -2859,7 +2861,7 @@ export default function PermitTestPage() {
       setShowChangeRouteInput(false) // close only on success
     } catch (error: any) {
       setResult({ error: error.message }) // make change-route errors (incl or-tools) surface in nice banner like submit; keep alert secondary for immediate feedback
-      alert('Failed to analyze the new route: ' + error.message)
+      showNotice('Failed to analyze the new route: ' + error.message)
       setShowChangeRouteInput(true) // keep input open on error
     } finally {
       setChangeRouteBusy(false)
@@ -3084,17 +3086,17 @@ export default function PermitTestPage() {
   async function applyMigration() {
     const res = await fetch('/api/admin/migrate', { method: 'POST' })
     if (res.status === 401 || res.status === 403) {
-      alert('Admin access required to apply migrations.')
+      showNotice('Admin access required to apply migrations.')
       return
     }
     const data = await res.json()
 
     if (data.applied && data.success) {
-      alert('Migration applied successfully. Schema columns are now available.')
+      showNotice('Migration applied successfully. Schema columns are now available.')
     } else if (data.needsManualRun && data.sql) {
-      alert('Please run the following SQL in Supabase SQL Editor:\n\n' + data.sql)
+      showNotice('Please run the following SQL in Supabase SQL Editor:\n\n' + data.sql)
     } else if (data.error) {
-      alert(`Migration failed: ${data.error}`)
+      showNotice(`Migration failed: ${data.error}`)
     }
     setTimeout(checkMigrationStatus, 1500)
   }
@@ -3108,7 +3110,7 @@ export default function PermitTestPage() {
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
         <div className="text-center">
           {/* MoHeavy brand mark */}
-          <div className="w-14 h-14 bg-black rounded-xl flex items-center justify-center mx-auto mb-4 shadow-sm">
+          <div className="w-14 h-14 bg-black rounded-lg flex items-center justify-center mx-auto mb-4 shadow-sm">
             <span className="text-white text-3xl font-bold tracking-tighter">M</span>
           </div>
           <p className="text-gray-700 font-semibold text-lg">Checking authentication...</p>
@@ -3121,6 +3123,7 @@ export default function PermitTestPage() {
   return (
     /* Sticky header must not live under overflow-x-clip (breaks position:sticky). */
     <div className="w-full min-w-0">
+      <InlineNotice notice={notice} onDismiss={clearNotice} />
       <AppHeader user={user} ownOrganizationId={ownOrganizationId} />
 
       <div
@@ -3280,7 +3283,7 @@ export default function PermitTestPage() {
 
       <form onSubmit={(e) => e.preventDefault()} className="space-y-8">
         {/* Form Card Wrapper for polished look */}
-        <div className="bg-white border border-gray-200 rounded-2xl p-4 sm:p-6 space-y-8 shadow-sm min-w-0">
+        <div className="bg-white border border-gray-200 rounded-lg p-4 sm:p-6 space-y-8 shadow-sm min-w-0">
         {/* Validation Errors */}
         {Object.keys(errors).length > 0 && (
           <div className="p-3 bg-red-50 border border-red-200 rounded text-sm text-red-700">
@@ -3410,7 +3413,7 @@ export default function PermitTestPage() {
                 </div>
               </div>
               {showDriverPicker && driverSelectOptions.length > 0 && (
-                <div className="border border-gray-200 bg-gray-50 rounded-xl p-3 space-y-2">
+                <div className="border border-gray-200 bg-gray-50 rounded-lg p-3 space-y-2">
                   <select
                     id="permit-select-driver"
                     value={selectedDriverKey}
@@ -3482,7 +3485,7 @@ export default function PermitTestPage() {
           </button>
         </div>
         {showRigPicker && (
-          <div className="border border-gray-200 bg-gray-50 rounded-xl p-3 space-y-2">
+          <div className="border border-gray-200 bg-gray-50 rounded-lg p-3 space-y-2">
             <select
               value={selectedRigId || ''}
               onChange={(e) => {
@@ -3521,7 +3524,7 @@ export default function PermitTestPage() {
           <a href="/equipment" className="text-xs text-gray-500 hover:text-emerald-700">Edit in Equipment →</a>
         </div>
         {showRigDetails && (
-          <div className="border border-gray-200 rounded-xl p-4 bg-gray-50/80 space-y-3 text-sm">
+          <div className="border border-gray-200 rounded-lg p-4 bg-gray-50/80 space-y-3 text-sm">
             <p className={fieldHintClass}>Read-only — edit tractor, trailer, and rig specs in Equipment Management.</p>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-2">
               {[
@@ -4059,7 +4062,7 @@ export default function PermitTestPage() {
         </div>
 
         {/* Routing envelope — auto-calculated from rig + load; sent to routing/agent */}
-        <div className="border border-emerald-200 bg-emerald-50/50 rounded-xl p-4">
+        <div className="border border-emerald-200 bg-emerald-50/50 rounded-lg p-4">
           <h2 className="font-semibold mb-1 text-emerald-900">Routing envelope</h2>
           <p className="text-xs text-emerald-800 mb-2">Auto-calculated from rig + load for oversize routing.</p>
           <div className="grid grid-cols-2 gap-4">
@@ -4184,7 +4187,7 @@ export default function PermitTestPage() {
           {formData.drops.map((drop, idx) => {
             const key = dropStopKey(drop)
             return (
-            <div key={drop.id} data-drop-id={drop.id} className="border border-gray-300 sm:border-gray-200 rounded-xl p-3 min-w-0">
+            <div key={drop.id} data-drop-id={drop.id} className="border border-gray-300 sm:border-gray-200 rounded-lg p-3 min-w-0">
               <div className="flex flex-wrap items-start justify-between gap-2 min-w-0">
                 <div className="flex-1 min-w-0">
                   <LocationStopInput
@@ -4303,7 +4306,7 @@ export default function PermitTestPage() {
             return (
               <>
                 {/* Simplified review — one summary line + state pills */}
-                <div className="p-5 border border-gray-200 rounded-2xl bg-white shadow-sm space-y-4">
+                <div className="p-5 border border-gray-200 rounded-lg bg-white shadow-sm space-y-4">
                   <p className="text-base text-gray-800 leading-relaxed">
                     {buildRouteSummarySentence(primary)}
                   </p>
@@ -4341,7 +4344,7 @@ export default function PermitTestPage() {
                   <div className="space-y-4">
                     {/* Success card when dimensions are legal and no permit is required */}
                     {!routeRequiresPermit(primary) && (
-                      <div className="p-4 rounded-xl border-2 border-emerald-300 bg-emerald-50 text-emerald-900 shadow-sm">
+                      <div className="p-4 rounded-lg border-2 border-emerald-300 bg-emerald-50 text-emerald-900 shadow-sm">
                         <div className="flex items-start gap-3">
                           <span className="text-2xl leading-none">✅</span>
                           <div>
@@ -4465,7 +4468,7 @@ export default function PermitTestPage() {
                 )}
 
                 {showRouteDetails && primary.routeCorridor && primary.routeCorridor.length > 0 && (
-                  <div className="p-5 border-2 border-blue-200 rounded-xl bg-white shadow-sm">
+                  <div className="p-5 border-2 border-blue-200 rounded-lg bg-white shadow-sm">
                     <div className="flex justify-between items-start mb-4">
                       <div>
                         <div className="flex items-center gap-2">
@@ -4752,7 +4755,7 @@ export default function PermitTestPage() {
 
                 {/* NEW: Corridor Intelligence from real State DOT open data (12 priority states) */}
                 {primary.dotRestrictions && primary.dotRestrictions.length > 0 && (
-                  <div className="p-4 border-2 border-amber-200 rounded-xl bg-amber-50">
+                  <div className="p-4 border-2 border-amber-200 rounded-lg bg-amber-50">
                     <div className="flex items-center gap-2 mb-2">
                       <span className="font-semibold text-amber-900">Corridor Intelligence — State DOT Open Data</span>
                       <span className="text-xs px-2 py-0.5 bg-amber-200 text-amber-800 rounded-full font-medium">12 STATES</span>
@@ -5024,7 +5027,7 @@ export default function PermitTestPage() {
               type="button"
               onClick={handleRunAnalysis}
               disabled={loading}
-              className="shrink-0 min-h-[44px] px-5 py-2.5 rounded-xl bg-black text-white text-sm font-semibold hover:bg-gray-900 disabled:opacity-50 touch-manipulation"
+              className="shrink-0 min-h-[44px] px-5 py-2.5 rounded-md bg-black text-white text-sm font-semibold hover:bg-gray-900 disabled:opacity-50 touch-manipulation"
             >
               {loading ? 'Running…' : 'Run analysis'}
             </button>

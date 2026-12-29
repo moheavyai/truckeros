@@ -230,7 +230,7 @@ describe('Equipment page — mobile contrast classes', () => {
     const headerStart = source.indexOf('Equipment &amp; Rig Builder')
     expect(headerStart).toBeGreaterThan(-1)
     const headerSlice = source.slice(headerStart, headerStart + 700)
-    expect(headerSlice).toContain('href="/permit-test"')
+    expect(headerSlice).toContain('href="/route-analysis"')
     expect(headerSlice).toContain('New Analysis')
     // AppHeader owns History when activePage=equipment — no dual page-level History CTA
     expect(headerSlice).not.toContain('href="/history"')

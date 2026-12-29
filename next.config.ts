@@ -13,6 +13,15 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   turbopack: {},
   reactStrictMode: true,
+  async redirects() {
+    return [
+      {
+        source: "/permit-test",
+        destination: "/route-analysis",
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     return [
       {

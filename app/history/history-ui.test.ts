@@ -63,7 +63,7 @@ describe('History page UI cleanup', () => {
     expect(mobile).not.toMatch(/>\s*View\s*</)
     expect(mobile).not.toContain('setSelectedRequest')
     expect(mobile).toMatch(/href=\{`\/portal-assist\?requestId=\$\{req\.id\}`\}/)
-    expect(mobile).toContain('href="/permit-test"')
+    expect(mobile).toContain('href="/route-analysis"')
     expect(mobile).toContain('bg-emerald-600')
   })
 
@@ -76,7 +76,7 @@ describe('History page UI cleanup', () => {
     expect(desktop).toContain('Delete')
     expect(desktop).toContain('Re-run')
     expect(desktop).toMatch(/href=\{`\/portal-assist\?requestId=\$\{req\.id\}`\}/)
-    expect(desktop).toContain('href="/permit-test"')
+    expect(desktop).toContain('href="/route-analysis"')
     expect(desktop).not.toMatch(/>\s*View\s*</)
   })
 

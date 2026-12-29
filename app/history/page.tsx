@@ -253,7 +253,7 @@ export default function HistoryPage() {
               type="button"
               onClick={handleDeleteAll}
               disabled={deleting}
-              className="shrink-0 self-start px-4 py-2 text-sm font-medium text-red-700 border border-red-200 bg-red-50 hover:bg-red-100 rounded-xl transition disabled:opacity-50 disabled:cursor-not-allowed"
+              className="shrink-0 self-start px-4 py-2 text-sm font-medium text-red-700 border border-red-200 bg-red-50 hover:bg-red-100 rounded-md transition disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {deleting ? 'Deleting...' : 'Delete all'}
             </button>
@@ -261,13 +261,13 @@ export default function HistoryPage() {
         </div>
 
         {deleteError && (
-          <div className="mb-4 px-4 py-3 rounded-xl border border-red-200 bg-red-50 text-sm text-red-700" role="alert">
+          <div className="mb-4 px-4 py-3 rounded-lg border border-red-200 bg-red-50 text-sm text-red-700" role="alert">
             {deleteError}
           </div>
         )}
 
         {/* Main Content */}
-        <div className="bg-white border rounded-2xl shadow-sm overflow-hidden">
+        <div className="bg-white border rounded-lg shadow-sm overflow-hidden">
           {requests.length === 0 ? (
             <div className="p-12 text-center">
               <div className="mx-auto w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-4">
@@ -276,8 +276,8 @@ export default function HistoryPage() {
               <h3 className="text-xl font-semibold text-gray-900 mb-2">No analyses yet</h3>
               <p className="text-gray-600 mb-6">Start your first route analysis to see it appear here.</p>
               <a
-                href="/permit-test"
-                className="inline-flex items-center gap-2 bg-black hover:bg-gray-900 text-white px-6 py-3 rounded-xl font-semibold transition"
+                href="/route-analysis"
+                className="inline-flex items-center gap-2 bg-black hover:bg-gray-900 text-white px-6 py-3 rounded-md font-semibold transition"
               >
                 Start New Analysis →
               </a>
@@ -340,7 +340,7 @@ export default function HistoryPage() {
                       <div className="flex flex-col gap-2 pt-1">
                         <a
                           href={`/portal-assist?requestId=${req.id}`}
-                          className="w-full min-h-[44px] inline-flex items-center justify-center text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 rounded-xl transition touch-manipulation"
+                          className="w-full min-h-[44px] inline-flex items-center justify-center text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 rounded-md transition touch-manipulation"
                         >
                           Portal Assist
                         </a>
@@ -348,13 +348,13 @@ export default function HistoryPage() {
                           type="button"
                           onClick={() => handleDeleteOne(req.id)}
                           disabled={deleting}
-                          className="w-full min-h-[44px] text-sm font-medium border border-red-200 text-red-700 hover:bg-red-50 rounded-xl transition disabled:opacity-50 disabled:cursor-not-allowed touch-manipulation"
+                          className="w-full min-h-[44px] text-sm font-medium border border-red-200 text-red-700 hover:bg-red-50 rounded-md transition disabled:opacity-50 disabled:cursor-not-allowed touch-manipulation"
                         >
                           {deleting ? 'Deleting...' : 'Delete'}
                         </button>
                         <a
-                          href={`/permit-test?requestId=${req.id}&mode=review`}
-                          className="w-full min-h-[44px] inline-flex items-center justify-center text-sm font-medium border border-gray-300 text-gray-800 hover:bg-gray-50 rounded-xl transition touch-manipulation"
+                          href={`/route-analysis?requestId=${req.id}&mode=review`}
+                          className="w-full min-h-[44px] inline-flex items-center justify-center text-sm font-medium border border-gray-300 text-gray-800 hover:bg-gray-50 rounded-md transition touch-manipulation"
                         >
                           Re-run Analysis
                         </a>
@@ -439,7 +439,7 @@ export default function HistoryPage() {
                                 {deleting ? 'Deleting...' : 'Delete'}
                               </button>
                               <a
-                                href={`/permit-test?requestId=${req.id}&mode=review`}
+                                href={`/route-analysis?requestId=${req.id}&mode=review`}
                                 className="text-sm px-3 py-1.5 border border-gray-300 text-gray-700 hover:bg-gray-100 rounded-lg transition"
                               >
                                 Re-run

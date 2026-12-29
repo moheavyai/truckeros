@@ -5,6 +5,7 @@ import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
 import AppHeader from '@/components/AppHeader'
 import SuccessToast from '@/components/SuccessToast'
+import { InlineNotice, useInlineNotice } from '@/components/InlineNotice'
 import ActiveCarrierBanner from '@/components/ActiveCarrierBanner'
 import { useOrganizationContext } from '@/lib/organization-context'
 import {
@@ -206,6 +207,7 @@ function AxleSpacingsInputs({
 }
 
 export default function EquipmentPage() {
+  const { notice, showNotice, clearNotice } = useInlineNotice()
   const [user, setUser] = useState<any>(null)
   const [ownOrganizationId, setOwnOrganizationId] = useState<string | null>(null)
   const [loadingAuth, setLoadingAuth] = useState(true)
@@ -634,7 +636,7 @@ export default function EquipmentPage() {
   async function saveTractor() {
     if (isServiceModeReadOnly) return
     if (!safeProfileName(editingTractor?.profile_name)) {
-      alert('Profile name is required')
+      showNotice('Profile name is required')
       return
     }
     const supabase = createClient()
@@ -705,7 +707,7 @@ export default function EquipmentPage() {
       : await supabase.from('equipment_profiles').insert(dbPayload)
 
     if (error) {
-      alert('Save failed: ' + error.message)
+      showNotice('Save failed: ' + error.message)
       return
     }
     setEditingTractor(null)
@@ -722,7 +724,7 @@ export default function EquipmentPage() {
       .eq('user_id', user.id)
       .eq('id', id)
     if (error) {
-      alert('Delete failed: ' + error.message)
+      showNotice('Delete failed: ' + error.message)
       return
     }
     await loadAll()
@@ -749,7 +751,7 @@ export default function EquipmentPage() {
   async function saveTrailer() {
     if (isServiceModeReadOnly) return
     if (!safeProfileName(editingTrailer?.profile_name)) {
-      alert('Profile name is required')
+      showNotice('Profile name is required')
       return
     }
     const supabase = createClient()
@@ -823,7 +825,7 @@ export default function EquipmentPage() {
       : await supabase.from('equipment_profiles').insert(dbPayload)
 
     if (error) {
-      alert('Save failed: ' + error.message)
+      showNotice('Save failed: ' + error.message)
       return
     }
     setEditingTrailer(null)
@@ -840,7 +842,7 @@ export default function EquipmentPage() {
       .eq('user_id', user.id)
       .eq('id', id)
     if (error) {
-      alert('Delete failed: ' + error.message)
+      showNotice('Delete failed: ' + error.message)
       return
     }
     await loadAll()
@@ -868,7 +870,7 @@ export default function EquipmentPage() {
     const rig = rigs.find((r) => r.id === rigId)
     if (!rig) return
     if (rig.source !== 'rig_configurations') {
-      alert('Default rig can only be set on saved configurations in the rig database. Re-save this rig from the builder.')
+      showNotice('Default rig can only be set on saved configurations in the rig database. Re-save this rig from the builder.')
       return
     }
     setSettingDefaultRigId(rigId)
@@ -890,7 +892,7 @@ export default function EquipmentPage() {
         const isUniqueViolation =
           setErr.code === '23505' || /unique|duplicate key/i.test(setErr.message || '')
         if (isUniqueViolation) {
-          alert(
+          showNotice(
             'Another rig was set as default at the same time. Refresh the page and try again if needed.'
           )
           await loadAll()
@@ -907,20 +909,20 @@ export default function EquipmentPage() {
       )
       void loadAll()
     } catch (e: any) {
-      alert('Failed to set default rig: ' + (e?.message || e))
+      showNotice('Failed to set default rig: ' + (e?.message || e))
     } finally {
       setSettingDefaultRigId(null)
     }
   }
 
   function loadRigIntoPermitAgent(rig: RigConfiguration) {
-    router.push(`/permit-test?rigId=${encodeURIComponent(rig.id)}`)
+    router.push(`/route-analysis?rigId=${encodeURIComponent(rig.id)}`)
   }
 
   async function saveCurrentRig() {
     if (isServiceModeReadOnly) return
     if (!selectedTractorId || selectedTrailerIds.length === 0) {
-      alert('Select a tractor and at least one trailer')
+      showNotice('Select a tractor and at least one trailer')
       return
     }
     // safeProfileName is the single source of truth for all name sanitization (see its definition + JSDoc).
@@ -966,7 +968,7 @@ export default function EquipmentPage() {
         })
 
     if (error) {
-      alert('Failed to save rig: ' + error.message)
+      showNotice('Failed to save rig: ' + error.message)
       return
     }
     setSuccessToast(editingExisting ? `Updated rig "${name}"` : `Saved "${name}" - ready for analysis`)
@@ -1004,7 +1006,7 @@ export default function EquipmentPage() {
       delError = e
     }
     if (delError) {
-      alert('Delete failed: ' + (delError.message || delError))
+      showNotice('Delete failed: ' + (delError.message || delError))
       return
     }
     await loadAll()
@@ -1056,6 +1058,7 @@ export default function EquipmentPage() {
   return (
     <div className="min-h-screen bg-gray-50">
       <SuccessToast message={successToast} onDismiss={() => setSuccessToast(null)} />
+      <InlineNotice notice={notice} onDismiss={clearNotice} />
       <AppHeader user={user} activePage="equipment" ownOrganizationId={ownOrganizationId} />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 min-w-0">
@@ -1091,7 +1094,7 @@ export default function EquipmentPage() {
           </div>
           <div className="flex flex-wrap gap-2 sm:gap-3 shrink-0">
             {canRunRouteAnalysis({ tractorCount: tractors.length }) ? (
-              <a href="/permit-test" className={buttonPrimaryClass}>New Analysis →</a>
+              <a href="/route-analysis" className={buttonPrimaryClass}>New Analysis →</a>
             ) : (
               <p className="text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 max-w-xs">
                 {NO_TRACTOR_ANALYSIS_HINT}
