@@ -236,9 +236,9 @@ const textareaClass = `${fieldControlClass} rounded w-full text-sm p-3 min-h-[60
 const readoutClass = `${fieldControlClass} p-2 rounded w-full text-sm font-mono`
 /** Hints/instructions: softer than labels so chrome does not compete with content */
 const fieldHintClass = 'text-xs text-gray-500'
-const fieldHintTinyClass = 'text-[10px] text-gray-500'
+const fieldHintTinyClass = 'text-xs text-gray-500'
 /** Field labels stay slightly stronger than hints for scannability */
-const fieldLabelTinyClass = 'block text-[10px] text-gray-600 sm:text-gray-500'
+const fieldLabelTinyClass = 'block text-xs text-gray-600 sm:text-gray-500'
 
 /** True when a trailer object has enough fields to group (not an id-only stub). */
 function isRichTrailerUnit(tr: unknown): boolean {
@@ -3364,7 +3364,7 @@ export default function PermitTestPage() {
                       </span>
                       {cdlLabel && (
                         <span
-                          className={`ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium ${
+                          className={`ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium ${
                             cdlStatus === 'expired'
                               ? 'bg-red-100 text-red-800'
                               : 'bg-amber-100 text-amber-800'
@@ -3717,7 +3717,7 @@ export default function PermitTestPage() {
                   onChange={setLoadOverhangRearFt}
                 />
               </div>
-              <div className="text-[10px] text-amber-700 mt-1">
+              <div className="text-xs text-amber-700 mt-1">
                 Front-of-rig + rear contribute to effective total length for routing. Trailer-front overhang is recorded for permit documentation only. All values captured in snapshot.
               </div>
             </div>
@@ -3824,7 +3824,7 @@ export default function PermitTestPage() {
                   </span>
                 </summary>
                 <div className="px-3 pb-3">
-                  <div className="text-[10px] text-amber-700 mb-2">
+                  <div className="text-xs text-amber-700 mb-2">
                     {groupLine}
                     {gross > 0 ? ` · Gross ${gross.toLocaleString()} lbs` : ''}
                     {sum > 0 && sum !== gross ? ` · Axle sum ${sum.toLocaleString()}` : ''}
@@ -3832,7 +3832,7 @@ export default function PermitTestPage() {
                   </div>
 
                   <div className="flex items-center justify-between mb-2 gap-2 flex-wrap">
-                    <div className="text-[10px] text-amber-800">
+                    <div className="text-xs text-amber-800">
                       Groups from selected rig (or synthetic layout when no rig)
                     </div>
                     <div className="flex gap-2 text-xs">
@@ -3888,7 +3888,7 @@ export default function PermitTestPage() {
                   {groupMetas.length > 0 && (
                     <div className="mb-3">
                       <div
-                        className="text-[10px] font-medium text-amber-900 mb-1"
+                        className="text-xs font-medium text-amber-900 mb-1"
                         id="axle-group-combined-weights-label"
                       >
                         Group combined weights
@@ -3928,7 +3928,7 @@ export default function PermitTestPage() {
                               </label>
                               <div
                                 id={configId}
-                                className="text-[10px] text-amber-700 mt-0.5 mb-1"
+                                className="text-xs text-amber-700 mt-0.5 mb-1"
                               >
                                 {config.detail}
                                 {config.kind === 'spread' ? ' · limit 20k×axles' : ''}
@@ -3951,7 +3951,7 @@ export default function PermitTestPage() {
                                   className={`${inputCompactClass} min-h-[44px]`}
                                   aria-describedby={configId}
                                 />
-                                <span className="text-[10px] text-amber-800 shrink-0 whitespace-nowrap">
+                                <span className="text-xs text-amber-800 shrink-0 whitespace-nowrap">
                                   / {limitLbs.toLocaleString()}
                                   {overLimit && (
                                     <span className="ml-1 font-medium text-amber-900">over</span>
@@ -3962,7 +3962,7 @@ export default function PermitTestPage() {
                           )
                         })}
                       </div>
-                      <p className="text-[10px] text-amber-700 mt-1">
+                      <p className="text-xs text-amber-700 mt-1">
                         Editing a group total even-splits across that group&apos;s axles on blur.
                         Spread groups show 20k×axles; other limits are simple legal defaults (v1).
                         Distribute is steer-first (12k), not capacity-optimized.
@@ -4470,7 +4470,7 @@ export default function PermitTestPage() {
                       <div>
                         <div className="flex items-center gap-2">
                           <h3 className="font-semibold text-gray-900 text-lg">Primary Recommended Route</h3>
-                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 font-medium">RECOMMENDED</span>
+                          <span className="text-xs px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 font-medium">RECOMMENDED</span>
                         </div>
                         <p className="text-sm text-gray-600 sm:text-gray-500">
                           {primary.routeCorridor.length} states
@@ -4505,12 +4505,12 @@ export default function PermitTestPage() {
                               <div className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold shadow-md border-2 transition-all ${requires ? 'bg-red-500 text-white border-red-600' : 'bg-emerald-500 text-white border-emerald-600'} group-hover:scale-110`}>
                                 {state}
                               </div>
-                              <div className="mt-1.5 text-[10px] font-medium text-center space-y-0.5">
+                              <div className="mt-1.5 text-xs font-medium text-center space-y-0.5">
                                 <span className={requires ? 'text-red-600' : 'text-emerald-600'}>
                                   {requires ? 'PERMIT' : 'OK'}
                                 </span>
                                 {(escortHard || escortPossible) && (
-                                  <div className={`text-[9px] font-semibold ${escortHard ? 'text-red-700' : 'text-orange-600'}`}>
+                                  <div className={`text-xs font-semibold ${escortHard ? 'text-red-700' : 'text-orange-600'}`}>
                                     {escortHard ? 'ESCORT REQ' : 'POSSIBLE'}
                                   </div>
                                 )}
@@ -4538,7 +4538,7 @@ export default function PermitTestPage() {
                         <div className="w-3 h-3 bg-orange-500 rounded-full" /> <span className="text-gray-600">Escort possible</span>
                       </div>
                     </div>
-                    <div className="mt-2 flex flex-wrap gap-1 text-[10px]">{primary.routeCorridor.map((state:string,idx:number)=>{const requires=stateRequiresPermit(primary,state);return <span key={idx} className={`px-1.5 py-0.5 rounded font-mono ${requires?'bg-red-500 text-white':'bg-gray-200 text-gray-700'}`}>{state}{requires?' permit':''}</span>})}</div>
+                    <div className="mt-2 flex flex-wrap gap-1 text-xs">{primary.routeCorridor.map((state:string,idx:number)=>{const requires=stateRequiresPermit(primary,state);return <span key={idx} className={`px-1.5 py-0.5 rounded font-mono ${requires?'bg-red-500 text-white':'bg-gray-200 text-gray-700'}`}>{state}{requires?' permit':''}</span>})}</div>
                   </div>
                 )}
 
@@ -4553,7 +4553,7 @@ export default function PermitTestPage() {
                       <div>Avoids enforced: <span className="font-semibold">{primary.avoidedStates.join(', ')}</span></div>
                     )}
                     {primary.chosenCorridorRationale && (
-                      <div className="text-[11px] text-emerald-700 mt-0.5">{primary.chosenCorridorRationale}</div>
+                      <div className="text-xs text-emerald-700 mt-0.5">{primary.chosenCorridorRationale}</div>
                     )}
                   </div>
                 )}
@@ -4755,7 +4755,7 @@ export default function PermitTestPage() {
                   <div className="p-4 border-2 border-amber-200 rounded-xl bg-amber-50">
                     <div className="flex items-center gap-2 mb-2">
                       <span className="font-semibold text-amber-900">Corridor Intelligence — State DOT Open Data</span>
-                      <span className="text-[10px] px-2 py-0.5 bg-amber-200 text-amber-800 rounded-full font-medium">12 STATES</span>
+                      <span className="text-xs px-2 py-0.5 bg-amber-200 text-amber-800 rounded-full font-medium">12 STATES</span>
                     </div>
                     <p className="text-xs text-amber-700 mb-3">
                       Real restrictions pulled from public TxDOT, ODOT, MoDOT, IDOT, TDOT, NCDOT, Caltrans, FDOT and other corridor state sources.
@@ -4769,7 +4769,7 @@ export default function PermitTestPage() {
                         <li className="text-amber-700 italic font-medium">+ {primary.dotRestrictions.length - 6} additional corridor-specific restrictions</li>
                       )}
                     </ul>
-                    <div className="mt-3 pt-2 border-t border-amber-200 text-[10px] text-amber-600">
+                    <div className="mt-3 pt-2 border-t border-amber-200 text-xs text-amber-600">
                       Sources: State DOT OSOW route planning tools, bridge clearance databases, frost law maps, and permitted route lists.
                     </div>
                   </div>

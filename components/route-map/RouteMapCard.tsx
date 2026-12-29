@@ -213,7 +213,7 @@ export default function RouteMapCard({ model, actions, className, onMapClick }: 
           )}
 
           {legendRoles.length > 0 && (
-            <div className="flex flex-wrap gap-3 text-[10px] text-gray-500" aria-hidden>
+            <div className="flex flex-wrap gap-3 text-xs text-gray-500" aria-hidden>
               {legendRoles.map((role) => (
                 <span key={role} className="inline-flex items-center gap-1">
                   <span

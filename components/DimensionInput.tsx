@@ -75,7 +75,7 @@ export default function DimensionInput({
   return (
     <div className={className}>
       {label && (
-        <label htmlFor={id} className="block text-[10px] text-gray-600 sm:text-gray-500 mb-0.5">
+        <label htmlFor={id} className="block text-xs text-gray-600 sm:text-gray-500 mb-0.5">
           {label}
         </label>
       )}
@@ -103,7 +103,7 @@ export default function DimensionInput({
       {label &&
         /height/i.test(label) &&
         isImplausibleHeightFeet(numeric) && (
-          <p className="mt-1 text-[11px] text-amber-800">{implausibleHeightHint(numeric)}</p>
+          <p className="mt-1 text-xs text-amber-800">{implausibleHeightHint(numeric)}</p>
         )}
     </div>
   )

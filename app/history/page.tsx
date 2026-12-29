@@ -324,13 +324,13 @@ export default function HistoryPage() {
                         {(req.route_corridor || []).map((st: string, i: number) => (
                           <span
                             key={i}
-                            className={`px-1.5 py-0.5 text-[10px] rounded font-mono ${stateChipClass(req, st)}`}
+                            className={`px-1.5 py-0.5 text-xs rounded font-mono ${stateChipClass(req, st)}`}
                           >
                             {st}
                           </span>
                         ))}
                         <span
-                          className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium border ${status.color}`}
+                          className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium border ${status.color}`}
                         >
                           {status.text}
                         </span>
@@ -408,7 +408,7 @@ export default function HistoryPage() {
                           <td className="px-6 py-4 text-gray-600" title={corridor}>
                             <div className="flex flex-wrap gap-0.5">
                               {(req.route_corridor || []).map((st: string, i: number) => (
-                                <span key={i} className={`px-1 py-px text-[9px] rounded font-mono ${stateChipClass(req, st)}`}>
+                                <span key={i} className={`px-1 py-px text-xs rounded font-mono ${stateChipClass(req, st)}`}>
                                   {st}
                                 </span>
                               ))}

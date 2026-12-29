@@ -65,11 +65,11 @@ const buttonPrimaryClass =
   'inline-flex items-center justify-center min-h-[44px] px-4 py-2 bg-black text-white rounded-lg text-sm font-medium hover:bg-gray-900 touch-manipulation'
 const buttonSuccessClass =
   'inline-flex items-center justify-center min-h-[44px] px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-medium disabled:bg-gray-500 disabled:text-white touch-manipulation'
-const fieldLabelTinyClass = 'text-[11px] text-gray-600 sm:text-gray-500'
+const fieldLabelTinyClass = 'text-xs text-gray-600 sm:text-gray-500'
 const fieldLabelSectionClass = 'block text-xs font-semibold text-gray-600 sm:text-gray-500 mb-1'
 const fieldLabelMediumClass = 'text-xs font-medium text-gray-600 sm:text-gray-500'
 /** Hints softer than labels so instructional chrome does not dominate */
-const fieldHintTinyClass = 'text-[10px] text-gray-500'
+const fieldHintTinyClass = 'text-xs text-gray-500'
 /** Body/meta data slightly stronger than pure field hints */
 const mutedTextClass = 'text-gray-600 sm:text-gray-500'
 const bodyTextClass = 'text-gray-700 sm:text-gray-600'
@@ -82,9 +82,9 @@ const cardItemClass = 'bg-white border border-gray-300 sm:border-gray-200 rounde
 const cardPanelClass = 'bg-white border border-gray-300 sm:border-gray-200 rounded-2xl p-4 sm:p-5'
 /** Soft metric chips — visual hierarchy only, not a compliance engine */
 const metricChipClass =
-  'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-900 border border-emerald-200'
+  'inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-900 border border-emerald-200'
 const metricChipMutedClass =
-  'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-gray-100 text-gray-700 border border-gray-300 sm:border-gray-200'
+  'inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-700 border border-gray-300 sm:border-gray-200'
 
 function getAxleSpacingLabel(
   isTractor: boolean,
@@ -1202,7 +1202,7 @@ export default function EquipmentPage() {
               )}
 
               {(currentTractor || currentTrailers.length > 0) && (
-                <div className={`mb-4 grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] ${bodyTextClass}`}>
+                <div className={`mb-4 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs ${bodyTextClass}`}>
                   {currentTractor && (
                     <div className="bg-gray-50 border border-gray-300 sm:border-gray-200 rounded-lg px-3 py-2">
                       <span className="font-semibold text-gray-700">Tractor plate:</span>{' '}
@@ -1835,7 +1835,7 @@ export default function EquipmentPage() {
                         <div className="flex items-center gap-2 flex-wrap">
                           <div className="font-semibold text-lg tracking-tight text-gray-900">{rig.rig_name}</div>
                           {rig.is_default && (
-                            <span className="text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
+                            <span className="text-xs font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
                               Default
                             </span>
                           )}
@@ -1980,7 +1980,7 @@ export default function EquipmentPage() {
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-semibold text-gray-900">Axle Group Optimizer</span>
-              <span className="text-[10px] font-semibold uppercase tracking-wide rounded-full bg-gray-100 text-gray-600 px-2 py-0.5">
+              <span className="text-xs font-semibold uppercase tracking-wide rounded-full bg-gray-100 text-gray-600 px-2 py-0.5">
                 Specialty
               </span>
             </div>

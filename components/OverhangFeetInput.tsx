@@ -28,7 +28,7 @@ export default function OverhangFeetInput({
       <label htmlFor={id} className="block text-xs text-gray-600 sm:text-gray-500">
         {label}
         {sublabel ? (
-          <span className="text-amber-700 sm:text-amber-600 text-[9px] ml-1">{sublabel}</span>
+          <span className="text-amber-700 sm:text-amber-600 text-xs ml-1">{sublabel}</span>
         ) : null}
       </label>
       <input
