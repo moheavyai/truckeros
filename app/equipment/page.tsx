@@ -5,6 +5,7 @@ import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
 import AppHeader from '@/components/AppHeader'
 import SuccessToast from '@/components/SuccessToast'
+import { InlineNotice, useInlineNotice } from '@/components/InlineNotice'
 import ActiveCarrierBanner from '@/components/ActiveCarrierBanner'
 import { useOrganizationContext } from '@/lib/organization-context'
 import {
@@ -65,11 +66,11 @@ const buttonPrimaryClass =
   'inline-flex items-center justify-center min-h-[44px] px-4 py-2 bg-black text-white rounded-lg text-sm font-medium hover:bg-gray-900 touch-manipulation'
 const buttonSuccessClass =
   'inline-flex items-center justify-center min-h-[44px] px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-medium disabled:bg-gray-500 disabled:text-white touch-manipulation'
-const fieldLabelTinyClass = 'text-[11px] text-gray-600 sm:text-gray-500'
+const fieldLabelTinyClass = 'text-xs text-gray-600 sm:text-gray-500'
 const fieldLabelSectionClass = 'block text-xs font-semibold text-gray-600 sm:text-gray-500 mb-1'
 const fieldLabelMediumClass = 'text-xs font-medium text-gray-600 sm:text-gray-500'
 /** Hints softer than labels so instructional chrome does not dominate */
-const fieldHintTinyClass = 'text-[10px] text-gray-500'
+const fieldHintTinyClass = 'text-xs text-gray-500'
 /** Body/meta data slightly stronger than pure field hints */
 const mutedTextClass = 'text-gray-600 sm:text-gray-500'
 const bodyTextClass = 'text-gray-700 sm:text-gray-600'
@@ -82,9 +83,9 @@ const cardItemClass = 'bg-white border border-gray-300 sm:border-gray-200 rounde
 const cardPanelClass = 'bg-white border border-gray-300 sm:border-gray-200 rounded-2xl p-4 sm:p-5'
 /** Soft metric chips — visual hierarchy only, not a compliance engine */
 const metricChipClass =
-  'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-900 border border-emerald-200'
+  'inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-900 border border-emerald-200'
 const metricChipMutedClass =
-  'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-gray-100 text-gray-700 border border-gray-300 sm:border-gray-200'
+  'inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-700 border border-gray-300 sm:border-gray-200'
 
 function getAxleSpacingLabel(
   isTractor: boolean,
@@ -206,6 +207,7 @@ function AxleSpacingsInputs({
 }
 
 export default function EquipmentPage() {
+  const { notice, showNotice, clearNotice } = useInlineNotice()
   const [user, setUser] = useState<any>(null)
   const [ownOrganizationId, setOwnOrganizationId] = useState<string | null>(null)
   const [loadingAuth, setLoadingAuth] = useState(true)
@@ -634,7 +636,7 @@ export default function EquipmentPage() {
   async function saveTractor() {
     if (isServiceModeReadOnly) return
     if (!safeProfileName(editingTractor?.profile_name)) {
-      alert('Profile name is required')
+      showNotice('Profile name is required')
       return
     }
     const supabase = createClient()
@@ -705,7 +707,7 @@ export default function EquipmentPage() {
       : await supabase.from('equipment_profiles').insert(dbPayload)
 
     if (error) {
-      alert('Save failed: ' + error.message)
+      showNotice('Save failed: ' + error.message)
       return
     }
     setEditingTractor(null)
@@ -722,7 +724,7 @@ export default function EquipmentPage() {
       .eq('user_id', user.id)
       .eq('id', id)
     if (error) {
-      alert('Delete failed: ' + error.message)
+      showNotice('Delete failed: ' + error.message)
       return
     }
     await loadAll()
@@ -749,7 +751,7 @@ export default function EquipmentPage() {
   async function saveTrailer() {
     if (isServiceModeReadOnly) return
     if (!safeProfileName(editingTrailer?.profile_name)) {
-      alert('Profile name is required')
+      showNotice('Profile name is required')
       return
     }
     const supabase = createClient()
@@ -823,7 +825,7 @@ export default function EquipmentPage() {
       : await supabase.from('equipment_profiles').insert(dbPayload)
 
     if (error) {
-      alert('Save failed: ' + error.message)
+      showNotice('Save failed: ' + error.message)
       return
     }
     setEditingTrailer(null)
@@ -840,7 +842,7 @@ export default function EquipmentPage() {
       .eq('user_id', user.id)
       .eq('id', id)
     if (error) {
-      alert('Delete failed: ' + error.message)
+      showNotice('Delete failed: ' + error.message)
       return
     }
     await loadAll()
@@ -868,7 +870,7 @@ export default function EquipmentPage() {
     const rig = rigs.find((r) => r.id === rigId)
     if (!rig) return
     if (rig.source !== 'rig_configurations') {
-      alert('Default rig can only be set on saved configurations in the rig database. Re-save this rig from the builder.')
+      showNotice('Default rig can only be set on saved configurations in the rig database. Re-save this rig from the builder.')
       return
     }
     setSettingDefaultRigId(rigId)
@@ -890,7 +892,7 @@ export default function EquipmentPage() {
         const isUniqueViolation =
           setErr.code === '23505' || /unique|duplicate key/i.test(setErr.message || '')
         if (isUniqueViolation) {
-          alert(
+          showNotice(
             'Another rig was set as default at the same time. Refresh the page and try again if needed.'
           )
           await loadAll()
@@ -907,20 +909,20 @@ export default function EquipmentPage() {
       )
       void loadAll()
     } catch (e: any) {
-      alert('Failed to set default rig: ' + (e?.message || e))
+      showNotice('Failed to set default rig: ' + (e?.message || e))
     } finally {
       setSettingDefaultRigId(null)
     }
   }
 
   function loadRigIntoPermitAgent(rig: RigConfiguration) {
-    router.push(`/permit-test?rigId=${encodeURIComponent(rig.id)}`)
+    router.push(`/route-analysis?rigId=${encodeURIComponent(rig.id)}`)
   }
 
   async function saveCurrentRig() {
     if (isServiceModeReadOnly) return
     if (!selectedTractorId || selectedTrailerIds.length === 0) {
-      alert('Select a tractor and at least one trailer')
+      showNotice('Select a tractor and at least one trailer')
       return
     }
     // safeProfileName is the single source of truth for all name sanitization (see its definition + JSDoc).
@@ -966,7 +968,7 @@ export default function EquipmentPage() {
         })
 
     if (error) {
-      alert('Failed to save rig: ' + error.message)
+      showNotice('Failed to save rig: ' + error.message)
       return
     }
     setSuccessToast(editingExisting ? `Updated rig "${name}"` : `Saved "${name}" - ready for analysis`)
@@ -1004,7 +1006,7 @@ export default function EquipmentPage() {
       delError = e
     }
     if (delError) {
-      alert('Delete failed: ' + (delError.message || delError))
+      showNotice('Delete failed: ' + (delError.message || delError))
       return
     }
     await loadAll()
@@ -1056,6 +1058,7 @@ export default function EquipmentPage() {
   return (
     <div className="min-h-screen bg-gray-50">
       <SuccessToast message={successToast} onDismiss={() => setSuccessToast(null)} />
+      <InlineNotice notice={notice} onDismiss={clearNotice} />
       <AppHeader user={user} activePage="equipment" ownOrganizationId={ownOrganizationId} />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 min-w-0">
@@ -1091,7 +1094,7 @@ export default function EquipmentPage() {
           </div>
           <div className="flex flex-wrap gap-2 sm:gap-3 shrink-0">
             {canRunRouteAnalysis({ tractorCount: tractors.length }) ? (
-              <a href="/permit-test" className={buttonPrimaryClass}>New Analysis →</a>
+              <a href="/route-analysis" className={buttonPrimaryClass}>New Analysis →</a>
             ) : (
               <p className="text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 max-w-xs">
                 {NO_TRACTOR_ANALYSIS_HINT}
@@ -1202,7 +1205,7 @@ export default function EquipmentPage() {
               )}
 
               {(currentTractor || currentTrailers.length > 0) && (
-                <div className={`mb-4 grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] ${bodyTextClass}`}>
+                <div className={`mb-4 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs ${bodyTextClass}`}>
                   {currentTractor && (
                     <div className="bg-gray-50 border border-gray-300 sm:border-gray-200 rounded-lg px-3 py-2">
                       <span className="font-semibold text-gray-700">Tractor plate:</span>{' '}
@@ -1835,7 +1838,7 @@ export default function EquipmentPage() {
                         <div className="flex items-center gap-2 flex-wrap">
                           <div className="font-semibold text-lg tracking-tight text-gray-900">{rig.rig_name}</div>
                           {rig.is_default && (
-                            <span className="text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
+                            <span className="text-xs font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
                               Default
                             </span>
                           )}
@@ -1980,7 +1983,7 @@ export default function EquipmentPage() {
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-semibold text-gray-900">Axle Group Optimizer</span>
-              <span className="text-[10px] font-semibold uppercase tracking-wide rounded-full bg-gray-100 text-gray-600 px-2 py-0.5">
+              <span className="text-xs font-semibold uppercase tracking-wide rounded-full bg-gray-100 text-gray-600 px-2 py-0.5">
                 Specialty
               </span>
             </div>

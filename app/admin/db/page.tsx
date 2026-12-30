@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
+import { InlineNotice, useInlineNotice } from '@/components/InlineNotice'
 
 type MigrationStatus = {
   hasAdmin?: boolean
@@ -42,6 +43,7 @@ type MigrationStatus = {
 }
 
 export default function AdminDatabasePage() {
+  const { notice, showNotice, clearNotice } = useInlineNotice()
   const [user, setUser] = useState<any>(null)
   const [loadingAuth, setLoadingAuth] = useState(true)
   const router = useRouter()
@@ -130,21 +132,21 @@ export default function AdminDatabasePage() {
     try {
       const res = await fetch('/api/admin/migrate', { method: 'POST' })
       if (res.status === 401 || res.status === 403) {
-        alert('Admin access required to apply migrations.')
+        showNotice('Admin access required to apply migrations.')
         return
       }
       const data = await res.json()
       setMigrationStatus(data)
 
       if (data.applied && data.success) {
-        alert('Migration applied successfully. All required columns are now available.')
+        showNotice('Migration applied successfully. All required columns are now available.')
       } else if (data.needsManualRun && data.sql) {
         navigator.clipboard.writeText(data.sql)
-        alert(
+        showNotice(
           'Live apply unavailable or incomplete. SQL copied to clipboard — run it in Supabase SQL Editor, then refresh status.'
         )
       } else if (data.error) {
-        alert(`Migration failed: ${data.error}`)
+        showNotice(`Migration failed: ${data.error}`)
       }
     } catch (e: any) {
       setMigrationStatus({ error: e.message })
@@ -181,7 +183,7 @@ export default function AdminDatabasePage() {
     if (!sql) {
       const res = await fetch('/api/admin/migrate')
       if (res.status === 401 || res.status === 403) {
-        alert('Admin access required to copy migration SQL.')
+        showNotice('Admin access required to copy migration SQL.')
         return
       }
       const data = await res.json()
@@ -190,12 +192,12 @@ export default function AdminDatabasePage() {
     }
 
     if (!sql) {
-      alert('No migration SQL available. Refresh status first.')
+      showNotice('No migration SQL available. Refresh status first.')
       return
     }
 
     navigator.clipboard.writeText(sql)
-    alert('Migration SQL copied to clipboard. Run it in Supabase SQL Editor, then refresh status.')
+    showNotice('Migration SQL copied to clipboard. Run it in Supabase SQL Editor, then refresh status.')
   }
 
   async function copyCarrierConnectionInvitesSql() {
@@ -203,7 +205,7 @@ export default function AdminDatabasePage() {
     if (!sql) {
       const res = await fetch('/api/admin/migrate')
       if (res.status === 401 || res.status === 403) {
-        alert('Admin access required to copy migration SQL.')
+        showNotice('Admin access required to copy migration SQL.')
         return
       }
       const data = await res.json()
@@ -211,11 +213,11 @@ export default function AdminDatabasePage() {
       sql = data.migration035Sql
     }
     if (!sql) {
-      alert('migration035Sql not available. Refresh status first.')
+      showNotice('migration035Sql not available. Refresh status first.')
       return
     }
     navigator.clipboard.writeText(sql)
-    alert(
+    showNotice(
       'Migration 035 (carrier_connection_invites) copied. Run in Supabase SQL Editor, then refresh status.'
     )
   }
@@ -225,7 +227,7 @@ export default function AdminDatabasePage() {
     if (!sql) {
       const res = await fetch('/api/admin/migrate')
       if (res.status === 401 || res.status === 403) {
-        alert('Admin access required to copy migration SQL.')
+        showNotice('Admin access required to copy migration SQL.')
         return
       }
       const data = await res.json()
@@ -233,11 +235,11 @@ export default function AdminDatabasePage() {
       sql = data.migration037Sql
     }
     if (!sql) {
-      alert('migration037Sql not available. Refresh status first.')
+      showNotice('migration037Sql not available. Refresh status first.')
       return
     }
     navigator.clipboard.writeText(sql)
-    alert(
+    showNotice(
       'Migration 037 (Phase 1b membership SELECT + SM Clerk helper) copied. Run in Supabase SQL Editor, then refresh status.'
     )
   }
@@ -247,7 +249,7 @@ export default function AdminDatabasePage() {
     if (!sql) {
       const res = await fetch('/api/admin/migrate')
       if (res.status === 401 || res.status === 403) {
-        alert('Admin access required to copy migration SQL.')
+        showNotice('Admin access required to copy migration SQL.')
         return
       }
       const data = await res.json()
@@ -255,11 +257,11 @@ export default function AdminDatabasePage() {
       sql = data.migration038Sql
     }
     if (!sql) {
-      alert('migration038Sql not available. Refresh status first.')
+      showNotice('migration038Sql not available. Refresh status first.')
       return
     }
     navigator.clipboard.writeText(sql)
-    alert(
+    showNotice(
       'Migration 038 (self-Clerk PE triggers + accept inviter Clerk) copied. Run in Supabase SQL Editor, then refresh status.'
     )
   }
@@ -269,7 +271,7 @@ export default function AdminDatabasePage() {
     if (!sql) {
       const res = await fetch('/api/admin/migrate')
       if (res.status === 401 || res.status === 403) {
-        alert('Admin access required to copy migration SQL.')
+        showNotice('Admin access required to copy migration SQL.')
         return
       }
       const data = await res.json()
@@ -277,11 +279,11 @@ export default function AdminDatabasePage() {
       sql = data.migration039Sql
     }
     if (!sql) {
-      alert('migration039Sql not available. Refresh status first.')
+      showNotice('migration039Sql not available. Refresh status first.')
       return
     }
     navigator.clipboard.writeText(sql)
-    alert(
+    showNotice(
       'Migration 039 (self-INSERT Clerk block + invite accept GUC) copied. Run in Supabase SQL Editor, then refresh status.'
     )
   }
@@ -291,7 +293,7 @@ export default function AdminDatabasePage() {
     if (!sql) {
       const res = await fetch('/api/admin/migrate')
       if (res.status === 401 || res.status === 403) {
-        alert('Admin access required to copy migration SQL.')
+        showNotice('Admin access required to copy migration SQL.')
         return
       }
       const data = await res.json()
@@ -299,11 +301,11 @@ export default function AdminDatabasePage() {
       sql = data.migration040Sql
     }
     if (!sql) {
-      alert('migration040Sql not available. Refresh status first.')
+      showNotice('migration040Sql not available. Refresh status first.')
       return
     }
     navigator.clipboard.writeText(sql)
-    alert(
+    showNotice(
       'Migration 040 (team invite self-Clerk on UPDATE) copied. Run in Supabase SQL Editor, then refresh status.'
     )
   }
@@ -313,7 +315,7 @@ export default function AdminDatabasePage() {
     if (!sql) {
       const res = await fetch('/api/admin/migrate')
       if (res.status === 401 || res.status === 403) {
-        alert('Admin access required to copy migration SQL.')
+        showNotice('Admin access required to copy migration SQL.')
         return
       }
       const data = await res.json()
@@ -321,11 +323,11 @@ export default function AdminDatabasePage() {
       sql = data.migration041Sql
     }
     if (!sql) {
-      alert('migration041Sql not available. Refresh status first.')
+      showNotice('migration041Sql not available. Refresh status first.')
       return
     }
     navigator.clipboard.writeText(sql)
-    alert(
+    showNotice(
       'Migration 041 (team invite self-Clerk session match) copied. Run in Supabase SQL Editor, then refresh status.'
     )
   }
@@ -349,6 +351,7 @@ export default function AdminDatabasePage() {
 
   return (
     <div className="max-w-4xl mx-auto p-8">
+      <InlineNotice notice={notice} onDismiss={clearNotice} />
       <div className="mb-8">
         <div className="flex items-center gap-3">
           <span className="text-3xl">🗄️</span>
@@ -360,7 +363,7 @@ export default function AdminDatabasePage() {
         <p className="mt-1 text-sm text-gray-600">Signed in as {user?.email}</p>
       </div>
 
-      <div className="mb-8 rounded-xl border bg-white p-6 shadow-sm">
+      <div className="mb-8 rounded-lg border bg-white p-6 shadow-sm">
         <div className="flex items-center justify-between mb-4">
           <div>
             <h2 className="text-xl font-semibold">Schema Migrations</h2>
@@ -518,7 +521,7 @@ export default function AdminDatabasePage() {
         )}
       </div>
 
-      <div className="mb-8 rounded-xl border bg-white p-6 shadow-sm">
+      <div className="mb-8 rounded-lg border bg-white p-6 shadow-sm">
         <div className="flex items-center justify-between mb-4">
           <div>
             <h2 className="text-xl font-semibold">state_permit_rules Table</h2>
@@ -551,11 +554,11 @@ export default function AdminDatabasePage() {
         )}
       </div>
 
-      <div className="rounded-xl border bg-white p-6 shadow-sm">
+      <div className="rounded-lg border bg-white p-6 shadow-sm">
         <h2 className="mb-4 text-xl font-semibold">Quick Actions</h2>
         <div className="grid gap-3 md:grid-cols-2">
           <a
-            href="/permit-test"
+            href="/route-analysis"
             className="block rounded-lg border p-4 hover:bg-gray-50"
           >
             <div className="font-medium">← Back to Permit Agent Test</div>

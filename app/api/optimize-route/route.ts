@@ -3,6 +3,7 @@ import { processPermitRequest, type LoadDetails } from '@/agents/permit-agent'
 import { buildLoadDetails } from '@/lib/build-load-details'
 import { enrichOrToolsResponseWithEscorts } from '@/lib/enrich-route-escorts'
 import { enrichOrToolsResponseWithScale } from '@/lib/enrich-route-scale'
+import { checkRouteAnalysisRateLimit, requireAuthenticatedUser } from '@/lib/api-auth-rate-limit'
 import {
   getOrToolsOptimizeUrl,
   isAbortOrTimeoutError,
@@ -98,6 +99,12 @@ async function fallbackToOsrm(
 }
 
 export async function POST(request: NextRequest) {
+  const auth = await requireAuthenticatedUser(request)
+  if (auth.ok === false) return auth.response
+
+  const rateLimited = checkRouteAnalysisRateLimit(auth.user.id)
+  if (rateLimited) return rateLimited
+
   let body: Record<string, unknown>
   try {
     body = await request.json()

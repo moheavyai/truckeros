@@ -410,7 +410,7 @@ export function getVisibleDashboardTools(
     tools.push({
       id: 'permit_analysis',
       label: 'Start New Route Analysis',
-      href: '/permit-test',
+      href: '/route-analysis',
       description: 'Get accurate, route-specific permit intelligence.',
       primary: true,
     })

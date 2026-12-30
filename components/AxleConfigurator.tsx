@@ -403,7 +403,7 @@ export default function AxleConfigurator({
                       <span className="ml-2 text-xs font-semibold text-emerald-800">loaded</span>
                     ) : null}
                   </div>
-                  <div className={`text-[11px] ${mutedTextClass}`}>
+                  <div className={`text-xs ${mutedTextClass}`}>
                     {(cfg.axles?.length ?? 0)} axles
                     {cfg.updated_at
                       ? ` · ${new Date(cfg.updated_at).toLocaleString()}`
@@ -682,7 +682,7 @@ export default function AxleConfigurator({
                 className="grid grid-cols-1 sm:grid-cols-6 gap-2 items-end border border-gray-300 sm:border-gray-200 rounded-xl p-3"
               >
                 <label className="block sm:col-span-1">
-                  <span className="text-[11px] text-gray-600 sm:text-gray-500">Type</span>
+                  <span className="text-xs text-gray-600 sm:text-gray-500">Type</span>
                   <select
                     className={`${inputClass} mt-0.5`}
                     value={a.type}
@@ -698,7 +698,7 @@ export default function AxleConfigurator({
                   </select>
                 </label>
                 <label className="block sm:col-span-2">
-                  <span className="text-[11px] text-gray-600 sm:text-gray-500">
+                  <span className="text-xs text-gray-600 sm:text-gray-500">
                     Position (inches)
                   </span>
                   <input
@@ -725,7 +725,7 @@ export default function AxleConfigurator({
                   />
                 </label>
                 <label className="block sm:col-span-1">
-                  <span className="text-[11px] text-gray-600 sm:text-gray-500">Load (lbs)</span>
+                  <span className="text-xs text-gray-600 sm:text-gray-500">Load (lbs)</span>
                   <input
                     type="number"
                     className={`${inputClass} mt-0.5`}
@@ -871,7 +871,7 @@ export default function AxleConfigurator({
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-xl border border-gray-300 sm:border-gray-200 bg-gray-50 px-3 py-2">
-      <div className={`text-[11px] ${mutedTextClass}`}>{label}</div>
+      <div className={`text-xs ${mutedTextClass}`}>{label}</div>
       <div className="text-sm font-semibold text-gray-900">{value}</div>
     </div>
   )

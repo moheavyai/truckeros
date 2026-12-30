@@ -206,8 +206,8 @@ describe('Equipment page — mobile contrast classes', () => {
     expect(source).toMatch(/text-gray-900/)
     expect(source).toMatch(/placeholder:text-gray-500/)
     // Labels keep stronger mobile contrast; hints softer; muted body meta mid-strength
-    expect(source).toMatch(/fieldLabelTinyClass = 'text-\[11px\] text-gray-600 sm:text-gray-500'/)
-    expect(source).toMatch(/fieldHintTinyClass = 'text-\[10px\] text-gray-500'/)
+    expect(source).toMatch(/fieldLabelTinyClass = 'text-xs text-gray-600 sm:text-gray-500'/)
+    expect(source).toMatch(/fieldHintTinyClass = 'text-xs text-gray-500'/)
     expect(source).toMatch(/mutedTextClass = 'text-gray-600 sm:text-gray-500'/)
     expect(source).toMatch(/text-gray-700 sm:text-gray-600/)
     expect(source).toMatch(/border-gray-300 sm:border-gray-200/)
@@ -230,7 +230,7 @@ describe('Equipment page — mobile contrast classes', () => {
     const headerStart = source.indexOf('Equipment &amp; Rig Builder')
     expect(headerStart).toBeGreaterThan(-1)
     const headerSlice = source.slice(headerStart, headerStart + 700)
-    expect(headerSlice).toContain('href="/permit-test"')
+    expect(headerSlice).toContain('href="/route-analysis"')
     expect(headerSlice).toContain('New Analysis')
     // AppHeader owns History when activePage=equipment — no dual page-level History CTA
     expect(headerSlice).not.toContain('href="/history"')
@@ -353,6 +353,6 @@ describe('Equipment page — mobile contrast classes', () => {
     const lp = lpf.match(tokenRe)?.[1]
     expect(eq).toBeTruthy()
     expect(lp).toBe(eq)
-    expect(lpf).toContain("const fieldLabelTinyClass = 'text-[11px] text-gray-600 sm:text-gray-500'")
+    expect(lpf).toContain("const fieldLabelTinyClass = 'text-xs text-gray-600 sm:text-gray-500'")
   })
 })

@@ -600,13 +600,13 @@ export default function LoginPage() {
           </a>
         </div>
 
-        <div className="bg-white border border-gray-200 rounded-2xl p-8 shadow-sm">
+        <div className="bg-white border border-gray-200 rounded-lg p-8 shadow-sm">
           <h1 className="text-2xl font-semibold tracking-tight mb-1 text-gray-900">{title}</h1>
           <p className="text-gray-600 text-sm mb-6">{subtitle}</p>
 
           {isUsingPlaceholderEnv && (
             <div className="mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-sm text-amber-700">
-              <strong>Supabase not configured yet.</strong> Check your environment variables.
+              <strong>Sign-in service is temporarily unavailable.</strong> Please try again shortly or contact support.
             </div>
           )}
 
@@ -630,26 +630,38 @@ export default function LoginPage() {
                   Account: <span className="font-medium text-gray-900">{email}</span>
                 </p>
               )}
-              <input
-                type="password"
-                placeholder={`New password (${PASSWORD_HINT})`}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                autoComplete="new-password"
-                className={authInputClass}
-                required
-                minLength={8}
-              />
-              <input
-                type="password"
-                placeholder="Confirm new password"
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                autoComplete="new-password"
-                className={authInputClass}
-                required
-                minLength={8}
-              />
+              <div>
+                <label htmlFor="recovery-password" className="mb-1 block text-xs font-medium text-gray-700">
+                  New password
+                </label>
+                <input
+                  id="recovery-password"
+                  type="password"
+                  placeholder={`New password (${PASSWORD_HINT})`}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  autoComplete="new-password"
+                  className={authInputClass}
+                  required
+                  minLength={8}
+                />
+              </div>
+              <div>
+                <label htmlFor="recovery-confirm-password" className="mb-1 block text-xs font-medium text-gray-700">
+                  Confirm new password
+                </label>
+                <input
+                  id="recovery-confirm-password"
+                  type="password"
+                  placeholder="Confirm new password"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  autoComplete="new-password"
+                  className={authInputClass}
+                  required
+                  minLength={8}
+                />
+              </div>
               <p className="text-xs text-gray-500">{PASSWORD_HINT}</p>
               <button
                 type="submit"
@@ -670,15 +682,21 @@ export default function LoginPage() {
           {/* Forgot: request reset email */}
           {isForgot && (
             <form onSubmit={handleForgotPassword} className="space-y-4">
-              <input
-                type="email"
-                placeholder="Email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                autoComplete="email"
-                className={authInputClass}
-                required
-              />
+              <div>
+                <label htmlFor="forgot-email" className="mb-1 block text-xs font-medium text-gray-700">
+                  Email address
+                </label>
+                <input
+                  id="forgot-email"
+                  type="email"
+                  placeholder="you@company.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  autoComplete="email"
+                  className={authInputClass}
+                  required
+                />
+              </div>
               <button
                 type="submit"
                 disabled={loading}
@@ -698,37 +716,55 @@ export default function LoginPage() {
           {/* Sign in / Sign up */}
           {!isForgot && !isRecovery && (
             <form onSubmit={isSignUp ? handleSignUp : handleLogin} className="space-y-4">
-              <input
-                type="email"
-                placeholder="Email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                autoComplete="email"
-                className={authInputClass}
-                required
-              />
-              <input
-                type="password"
-                placeholder={isSignUp ? `Password (${PASSWORD_HINT})` : 'Password'}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                autoComplete={isSignUp ? 'new-password' : 'current-password'}
-                className={authInputClass}
-                required
-                minLength={isSignUp ? 8 : undefined}
-              />
+              <div>
+                <label htmlFor="auth-email" className="mb-1 block text-xs font-medium text-gray-700">
+                  Email address
+                </label>
+                <input
+                  id="auth-email"
+                  type="email"
+                  placeholder="you@company.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  autoComplete="email"
+                  className={authInputClass}
+                  required
+                />
+              </div>
+              <div>
+                <label htmlFor="auth-password" className="mb-1 block text-xs font-medium text-gray-700">
+                  Password
+                </label>
+                <input
+                  id="auth-password"
+                  type="password"
+                  placeholder={isSignUp ? `Password (${PASSWORD_HINT})` : 'Password'}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  autoComplete={isSignUp ? 'new-password' : 'current-password'}
+                  className={authInputClass}
+                  required
+                  minLength={isSignUp ? 8 : undefined}
+                />
+              </div>
               {isSignUp && (
                 <>
-                  <input
-                    type="password"
-                    placeholder="Confirm password"
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    autoComplete="new-password"
-                    className={authInputClass}
-                    required
-                    minLength={8}
-                  />
+                  <div>
+                    <label htmlFor="auth-confirm-password" className="mb-1 block text-xs font-medium text-gray-700">
+                      Confirm password
+                    </label>
+                    <input
+                      id="auth-confirm-password"
+                      type="password"
+                      placeholder="Confirm password"
+                      value={confirmPassword}
+                      onChange={(e) => setConfirmPassword(e.target.value)}
+                      autoComplete="new-password"
+                      className={authInputClass}
+                      required
+                      minLength={8}
+                    />
+                  </div>
                   <p className="text-xs text-gray-500">{PASSWORD_HINT}</p>
 
                   <label className="flex items-start gap-3 text-sm text-gray-700 cursor-pointer">

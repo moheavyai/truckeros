@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useRef, useMemo } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
+import { InlineNotice, useInlineNotice } from '@/components/InlineNotice'
 import VehicleDiagram from '@/components/VehicleDiagram'
 import EscortRequirementsCard from '@/components/EscortRequirementsCard'
 import type { RigConfiguration, Tractor, Trailer } from '@/types/equipment'
@@ -236,9 +237,9 @@ const textareaClass = `${fieldControlClass} rounded w-full text-sm p-3 min-h-[60
 const readoutClass = `${fieldControlClass} p-2 rounded w-full text-sm font-mono`
 /** Hints/instructions: softer than labels so chrome does not compete with content */
 const fieldHintClass = 'text-xs text-gray-500'
-const fieldHintTinyClass = 'text-[10px] text-gray-500'
+const fieldHintTinyClass = 'text-xs text-gray-500'
 /** Field labels stay slightly stronger than hints for scannability */
-const fieldLabelTinyClass = 'block text-[10px] text-gray-600 sm:text-gray-500'
+const fieldLabelTinyClass = 'block text-xs text-gray-600 sm:text-gray-500'
 
 /** True when a trailer object has enough fields to group (not an id-only stub). */
 function isRichTrailerUnit(tr: unknown): boolean {
@@ -465,6 +466,7 @@ function trimAxleWeightsForSubmit(
 }
 
 export default function PermitTestPage() {
+  const { notice, showNotice, clearNotice } = useInlineNotice()
   const [user, setUser] = useState<any>(null)
   const [ownOrganizationId, setOwnOrganizationId] = useState<string | null>(null)
   const [ownProfile, setOwnProfile] = useState<MemberProfile | null>(null)
@@ -1168,7 +1170,7 @@ export default function PermitTestPage() {
   function startVoiceInput(field: string) {
     const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition
     if (!SpeechRecognition) {
-      alert('Voice input is not supported in this browser. Please use Chrome, Edge, or Safari.')
+      showNotice('Voice input is not supported in this browser. Please use Chrome, Edge, or Safari.')
       return
     }
 
@@ -1692,7 +1694,7 @@ export default function PermitTestPage() {
 
   async function saveCurrentAsProfile() {
     if (!user) {
-      alert('Log in to save equipment profiles.')
+      showNotice('Log in to save equipment profiles.')
       return
     }
     const suggested = `${formData.make || 'Rig'}${formData.unitNumber ? ' #' + formData.unitNumber : ''}${formData.trailerMake ? ' + ' + formData.trailerMake : ''}`
@@ -1729,9 +1731,9 @@ export default function PermitTestPage() {
       const { error } = await supabase.from('equipment_profiles').insert(rec)
       if (error) throw error
       await loadEquipmentProfiles()
-      alert(`Saved "${name}". It will now appear in the selector for future requests.`)
+      showNotice(`Saved "${name}". It will now appear in the selector for future requests.`)
     } catch (e: any) {
-      alert('Failed to save profile: ' + (e?.message || e))
+      showNotice('Failed to save profile: ' + (e?.message || e))
     }
   }
 
@@ -2859,7 +2861,7 @@ export default function PermitTestPage() {
       setShowChangeRouteInput(false) // close only on success
     } catch (error: any) {
       setResult({ error: error.message }) // make change-route errors (incl or-tools) surface in nice banner like submit; keep alert secondary for immediate feedback
-      alert('Failed to analyze the new route: ' + error.message)
+      showNotice('Failed to analyze the new route: ' + error.message)
       setShowChangeRouteInput(true) // keep input open on error
     } finally {
       setChangeRouteBusy(false)
@@ -3084,17 +3086,17 @@ export default function PermitTestPage() {
   async function applyMigration() {
     const res = await fetch('/api/admin/migrate', { method: 'POST' })
     if (res.status === 401 || res.status === 403) {
-      alert('Admin access required to apply migrations.')
+      showNotice('Admin access required to apply migrations.')
       return
     }
     const data = await res.json()
 
     if (data.applied && data.success) {
-      alert('Migration applied successfully. Schema columns are now available.')
+      showNotice('Migration applied successfully. Schema columns are now available.')
     } else if (data.needsManualRun && data.sql) {
-      alert('Please run the following SQL in Supabase SQL Editor:\n\n' + data.sql)
+      showNotice('Please run the following SQL in Supabase SQL Editor:\n\n' + data.sql)
     } else if (data.error) {
-      alert(`Migration failed: ${data.error}`)
+      showNotice(`Migration failed: ${data.error}`)
     }
     setTimeout(checkMigrationStatus, 1500)
   }
@@ -3108,7 +3110,7 @@ export default function PermitTestPage() {
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
         <div className="text-center">
           {/* MoHeavy brand mark */}
-          <div className="w-14 h-14 bg-black rounded-xl flex items-center justify-center mx-auto mb-4 shadow-sm">
+          <div className="w-14 h-14 bg-black rounded-lg flex items-center justify-center mx-auto mb-4 shadow-sm">
             <span className="text-white text-3xl font-bold tracking-tighter">M</span>
           </div>
           <p className="text-gray-700 font-semibold text-lg">Checking authentication...</p>
@@ -3121,6 +3123,7 @@ export default function PermitTestPage() {
   return (
     /* Sticky header must not live under overflow-x-clip (breaks position:sticky). */
     <div className="w-full min-w-0">
+      <InlineNotice notice={notice} onDismiss={clearNotice} />
       <AppHeader user={user} ownOrganizationId={ownOrganizationId} />
 
       <div
@@ -3280,7 +3283,7 @@ export default function PermitTestPage() {
 
       <form onSubmit={(e) => e.preventDefault()} className="space-y-8">
         {/* Form Card Wrapper for polished look */}
-        <div className="bg-white border border-gray-200 rounded-2xl p-4 sm:p-6 space-y-8 shadow-sm min-w-0">
+        <div className="bg-white border border-gray-200 rounded-lg p-4 sm:p-6 space-y-8 shadow-sm min-w-0">
         {/* Validation Errors */}
         {Object.keys(errors).length > 0 && (
           <div className="p-3 bg-red-50 border border-red-200 rounded text-sm text-red-700">
@@ -3364,7 +3367,7 @@ export default function PermitTestPage() {
                       </span>
                       {cdlLabel && (
                         <span
-                          className={`ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium ${
+                          className={`ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium ${
                             cdlStatus === 'expired'
                               ? 'bg-red-100 text-red-800'
                               : 'bg-amber-100 text-amber-800'
@@ -3410,7 +3413,7 @@ export default function PermitTestPage() {
                 </div>
               </div>
               {showDriverPicker && driverSelectOptions.length > 0 && (
-                <div className="border border-gray-200 bg-gray-50 rounded-xl p-3 space-y-2">
+                <div className="border border-gray-200 bg-gray-50 rounded-lg p-3 space-y-2">
                   <select
                     id="permit-select-driver"
                     value={selectedDriverKey}
@@ -3482,7 +3485,7 @@ export default function PermitTestPage() {
           </button>
         </div>
         {showRigPicker && (
-          <div className="border border-gray-200 bg-gray-50 rounded-xl p-3 space-y-2">
+          <div className="border border-gray-200 bg-gray-50 rounded-lg p-3 space-y-2">
             <select
               value={selectedRigId || ''}
               onChange={(e) => {
@@ -3521,7 +3524,7 @@ export default function PermitTestPage() {
           <a href="/equipment" className="text-xs text-gray-500 hover:text-emerald-700">Edit in Equipment →</a>
         </div>
         {showRigDetails && (
-          <div className="border border-gray-200 rounded-xl p-4 bg-gray-50/80 space-y-3 text-sm">
+          <div className="border border-gray-200 rounded-lg p-4 bg-gray-50/80 space-y-3 text-sm">
             <p className={fieldHintClass}>Read-only — edit tractor, trailer, and rig specs in Equipment Management.</p>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-2">
               {[
@@ -3717,7 +3720,7 @@ export default function PermitTestPage() {
                   onChange={setLoadOverhangRearFt}
                 />
               </div>
-              <div className="text-[10px] text-amber-700 mt-1">
+              <div className="text-xs text-amber-700 mt-1">
                 Front-of-rig + rear contribute to effective total length for routing. Trailer-front overhang is recorded for permit documentation only. All values captured in snapshot.
               </div>
             </div>
@@ -3824,7 +3827,7 @@ export default function PermitTestPage() {
                   </span>
                 </summary>
                 <div className="px-3 pb-3">
-                  <div className="text-[10px] text-amber-700 mb-2">
+                  <div className="text-xs text-amber-700 mb-2">
                     {groupLine}
                     {gross > 0 ? ` · Gross ${gross.toLocaleString()} lbs` : ''}
                     {sum > 0 && sum !== gross ? ` · Axle sum ${sum.toLocaleString()}` : ''}
@@ -3832,7 +3835,7 @@ export default function PermitTestPage() {
                   </div>
 
                   <div className="flex items-center justify-between mb-2 gap-2 flex-wrap">
-                    <div className="text-[10px] text-amber-800">
+                    <div className="text-xs text-amber-800">
                       Groups from selected rig (or synthetic layout when no rig)
                     </div>
                     <div className="flex gap-2 text-xs">
@@ -3888,7 +3891,7 @@ export default function PermitTestPage() {
                   {groupMetas.length > 0 && (
                     <div className="mb-3">
                       <div
-                        className="text-[10px] font-medium text-amber-900 mb-1"
+                        className="text-xs font-medium text-amber-900 mb-1"
                         id="axle-group-combined-weights-label"
                       >
                         Group combined weights
@@ -3928,7 +3931,7 @@ export default function PermitTestPage() {
                               </label>
                               <div
                                 id={configId}
-                                className="text-[10px] text-amber-700 mt-0.5 mb-1"
+                                className="text-xs text-amber-700 mt-0.5 mb-1"
                               >
                                 {config.detail}
                                 {config.kind === 'spread' ? ' · limit 20k×axles' : ''}
@@ -3951,7 +3954,7 @@ export default function PermitTestPage() {
                                   className={`${inputCompactClass} min-h-[44px]`}
                                   aria-describedby={configId}
                                 />
-                                <span className="text-[10px] text-amber-800 shrink-0 whitespace-nowrap">
+                                <span className="text-xs text-amber-800 shrink-0 whitespace-nowrap">
                                   / {limitLbs.toLocaleString()}
                                   {overLimit && (
                                     <span className="ml-1 font-medium text-amber-900">over</span>
@@ -3962,7 +3965,7 @@ export default function PermitTestPage() {
                           )
                         })}
                       </div>
-                      <p className="text-[10px] text-amber-700 mt-1">
+                      <p className="text-xs text-amber-700 mt-1">
                         Editing a group total even-splits across that group&apos;s axles on blur.
                         Spread groups show 20k×axles; other limits are simple legal defaults (v1).
                         Distribute is steer-first (12k), not capacity-optimized.
@@ -4059,7 +4062,7 @@ export default function PermitTestPage() {
         </div>
 
         {/* Routing envelope — auto-calculated from rig + load; sent to routing/agent */}
-        <div className="border border-emerald-200 bg-emerald-50/50 rounded-xl p-4">
+        <div className="border border-emerald-200 bg-emerald-50/50 rounded-lg p-4">
           <h2 className="font-semibold mb-1 text-emerald-900">Routing envelope</h2>
           <p className="text-xs text-emerald-800 mb-2">Auto-calculated from rig + load for oversize routing.</p>
           <div className="grid grid-cols-2 gap-4">
@@ -4184,7 +4187,7 @@ export default function PermitTestPage() {
           {formData.drops.map((drop, idx) => {
             const key = dropStopKey(drop)
             return (
-            <div key={drop.id} data-drop-id={drop.id} className="border border-gray-300 sm:border-gray-200 rounded-xl p-3 min-w-0">
+            <div key={drop.id} data-drop-id={drop.id} className="border border-gray-300 sm:border-gray-200 rounded-lg p-3 min-w-0">
               <div className="flex flex-wrap items-start justify-between gap-2 min-w-0">
                 <div className="flex-1 min-w-0">
                   <LocationStopInput
@@ -4303,7 +4306,7 @@ export default function PermitTestPage() {
             return (
               <>
                 {/* Simplified review — one summary line + state pills */}
-                <div className="p-5 border border-gray-200 rounded-2xl bg-white shadow-sm space-y-4">
+                <div className="p-5 border border-gray-200 rounded-lg bg-white shadow-sm space-y-4">
                   <p className="text-base text-gray-800 leading-relaxed">
                     {buildRouteSummarySentence(primary)}
                   </p>
@@ -4341,7 +4344,7 @@ export default function PermitTestPage() {
                   <div className="space-y-4">
                     {/* Success card when dimensions are legal and no permit is required */}
                     {!routeRequiresPermit(primary) && (
-                      <div className="p-4 rounded-xl border-2 border-emerald-300 bg-emerald-50 text-emerald-900 shadow-sm">
+                      <div className="p-4 rounded-lg border-2 border-emerald-300 bg-emerald-50 text-emerald-900 shadow-sm">
                         <div className="flex items-start gap-3">
                           <span className="text-2xl leading-none">✅</span>
                           <div>
@@ -4465,12 +4468,12 @@ export default function PermitTestPage() {
                 )}
 
                 {showRouteDetails && primary.routeCorridor && primary.routeCorridor.length > 0 && (
-                  <div className="p-5 border-2 border-blue-200 rounded-xl bg-white shadow-sm">
+                  <div className="p-5 border-2 border-blue-200 rounded-lg bg-white shadow-sm">
                     <div className="flex justify-between items-start mb-4">
                       <div>
                         <div className="flex items-center gap-2">
                           <h3 className="font-semibold text-gray-900 text-lg">Primary Recommended Route</h3>
-                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 font-medium">RECOMMENDED</span>
+                          <span className="text-xs px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 font-medium">RECOMMENDED</span>
                         </div>
                         <p className="text-sm text-gray-600 sm:text-gray-500">
                           {primary.routeCorridor.length} states
@@ -4505,12 +4508,12 @@ export default function PermitTestPage() {
                               <div className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold shadow-md border-2 transition-all ${requires ? 'bg-red-500 text-white border-red-600' : 'bg-emerald-500 text-white border-emerald-600'} group-hover:scale-110`}>
                                 {state}
                               </div>
-                              <div className="mt-1.5 text-[10px] font-medium text-center space-y-0.5">
+                              <div className="mt-1.5 text-xs font-medium text-center space-y-0.5">
                                 <span className={requires ? 'text-red-600' : 'text-emerald-600'}>
                                   {requires ? 'PERMIT' : 'OK'}
                                 </span>
                                 {(escortHard || escortPossible) && (
-                                  <div className={`text-[9px] font-semibold ${escortHard ? 'text-red-700' : 'text-orange-600'}`}>
+                                  <div className={`text-xs font-semibold ${escortHard ? 'text-red-700' : 'text-orange-600'}`}>
                                     {escortHard ? 'ESCORT REQ' : 'POSSIBLE'}
                                   </div>
                                 )}
@@ -4538,7 +4541,7 @@ export default function PermitTestPage() {
                         <div className="w-3 h-3 bg-orange-500 rounded-full" /> <span className="text-gray-600">Escort possible</span>
                       </div>
                     </div>
-                    <div className="mt-2 flex flex-wrap gap-1 text-[10px]">{primary.routeCorridor.map((state:string,idx:number)=>{const requires=stateRequiresPermit(primary,state);return <span key={idx} className={`px-1.5 py-0.5 rounded font-mono ${requires?'bg-red-500 text-white':'bg-gray-200 text-gray-700'}`}>{state}{requires?' permit':''}</span>})}</div>
+                    <div className="mt-2 flex flex-wrap gap-1 text-xs">{primary.routeCorridor.map((state:string,idx:number)=>{const requires=stateRequiresPermit(primary,state);return <span key={idx} className={`px-1.5 py-0.5 rounded font-mono ${requires?'bg-red-500 text-white':'bg-gray-200 text-gray-700'}`}>{state}{requires?' permit':''}</span>})}</div>
                   </div>
                 )}
 
@@ -4553,7 +4556,7 @@ export default function PermitTestPage() {
                       <div>Avoids enforced: <span className="font-semibold">{primary.avoidedStates.join(', ')}</span></div>
                     )}
                     {primary.chosenCorridorRationale && (
-                      <div className="text-[11px] text-emerald-700 mt-0.5">{primary.chosenCorridorRationale}</div>
+                      <div className="text-xs text-emerald-700 mt-0.5">{primary.chosenCorridorRationale}</div>
                     )}
                   </div>
                 )}
@@ -4752,10 +4755,10 @@ export default function PermitTestPage() {
 
                 {/* NEW: Corridor Intelligence from real State DOT open data (12 priority states) */}
                 {primary.dotRestrictions && primary.dotRestrictions.length > 0 && (
-                  <div className="p-4 border-2 border-amber-200 rounded-xl bg-amber-50">
+                  <div className="p-4 border-2 border-amber-200 rounded-lg bg-amber-50">
                     <div className="flex items-center gap-2 mb-2">
                       <span className="font-semibold text-amber-900">Corridor Intelligence — State DOT Open Data</span>
-                      <span className="text-[10px] px-2 py-0.5 bg-amber-200 text-amber-800 rounded-full font-medium">12 STATES</span>
+                      <span className="text-xs px-2 py-0.5 bg-amber-200 text-amber-800 rounded-full font-medium">12 STATES</span>
                     </div>
                     <p className="text-xs text-amber-700 mb-3">
                       Real restrictions pulled from public TxDOT, ODOT, MoDOT, IDOT, TDOT, NCDOT, Caltrans, FDOT and other corridor state sources.
@@ -4769,7 +4772,7 @@ export default function PermitTestPage() {
                         <li className="text-amber-700 italic font-medium">+ {primary.dotRestrictions.length - 6} additional corridor-specific restrictions</li>
                       )}
                     </ul>
-                    <div className="mt-3 pt-2 border-t border-amber-200 text-[10px] text-amber-600">
+                    <div className="mt-3 pt-2 border-t border-amber-200 text-xs text-amber-600">
                       Sources: State DOT OSOW route planning tools, bridge clearance databases, frost law maps, and permitted route lists.
                     </div>
                   </div>
@@ -5024,7 +5027,7 @@ export default function PermitTestPage() {
               type="button"
               onClick={handleRunAnalysis}
               disabled={loading}
-              className="shrink-0 min-h-[44px] px-5 py-2.5 rounded-xl bg-black text-white text-sm font-semibold hover:bg-gray-900 disabled:opacity-50 touch-manipulation"
+              className="shrink-0 min-h-[44px] px-5 py-2.5 rounded-md bg-black text-white text-sm font-semibold hover:bg-gray-900 disabled:opacity-50 touch-manipulation"
             >
               {loading ? 'Running…' : 'Run analysis'}
             </button>

@@ -3,6 +3,7 @@ import { processPermitRequest, type LoadDetails } from '@/agents/permit-agent'
 import { normalizeDrops } from '@/lib/location-stop'
 import { savePermitRequestForUser } from '@/lib/permit-requests'
 import { extractAxleEquipmentFields } from '@/lib/build-load-details'
+import { checkRouteAnalysisRateLimit, requireAuthenticatedUser } from '@/lib/api-auth-rate-limit'
 
 /**
  * POST /api/analyze-permit
@@ -23,6 +24,12 @@ import { extractAxleEquipmentFields } from '@/lib/build-load-details'
  */
 export async function POST(request: NextRequest) {
   try {
+    const auth = await requireAuthenticatedUser(request)
+    if (auth.ok === false) return auth.response
+
+    const rateLimited = checkRouteAnalysisRateLimit(auth.user.id)
+    if (rateLimited) return rateLimited
+
     const body = await request.json()
 
     const dropsResult = normalizeDrops(body.drops)

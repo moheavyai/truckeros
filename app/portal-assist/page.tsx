@@ -146,10 +146,10 @@ const buttonSuccessClass =
 const fieldHintToneClass = 'text-gray-500'
 /** Hints/instructions: softer gray-500 so chrome does not compete with content */
 const fieldHintClass = `text-xs ${fieldHintToneClass}`
-const fieldHintTinyClass = `text-[10px] ${fieldHintToneClass}`
+const fieldHintTinyClass = `text-xs ${fieldHintToneClass}`
 /** Section field labels stay slightly stronger than pure hints (matches permit-test hierarchy) */
 const fieldLabelClass = 'text-xs text-gray-600 sm:text-gray-500'
-const fieldLabelTinyClass = 'text-[10px] uppercase tracking-wider text-gray-600 sm:text-gray-500'
+const fieldLabelTinyClass = 'text-xs uppercase tracking-wider text-gray-600 sm:text-gray-500'
 const sectionLabelClass = 'text-xs font-medium text-gray-600 sm:text-gray-500 tracking-wider'
 /** Body copy: darker on mobile for outdoor readability; softer from sm+. */
 const bodyTextClass = 'text-gray-700 sm:text-gray-600'
@@ -1004,7 +1004,7 @@ export default function PortalAssistPage() {
       if (upErr) {
         // Graceful: common case = bucket not created or policy missing
         console.error('[portal-assist] Storage upload error (may need bucket creation)', upErr)
-        throw new Error(`Upload failed: ${upErr.message}. Create 'portal-pdfs' bucket in Supabase Dashboard (Storage) with RLS policy allowing auth users to upload to their own prefix.`)
+        throw new Error('Unable to upload the permit PDF right now. Please try again in a moment, or contact support if this continues.')
       }
 
       // Get usable URL (prefer signed (1h) over public for security per review; fallback to getPublicUrl)
@@ -1358,7 +1358,7 @@ export default function PortalAssistPage() {
               {/* Corridor-first ordered list (portalStatesForRequest), then remaining states A–Z; filter after order; muted non-corridor */}
               <div id="state-portal-list" className="mt-1 w-full max-w-xs border border-gray-500 sm:border-gray-300 rounded-xl bg-white shadow-sm max-h-52 overflow-y-auto text-xs text-gray-900">
                 {!stateQuery && portalStatesForRequest.length > 0 && (
-                  <div className="px-3 py-0.5 text-[10px] uppercase tracking-wide text-gray-500 bg-gray-50 border-b border-gray-200">Corridor</div>
+                  <div className="px-3 py-0.5 text-xs uppercase tracking-wide text-gray-500 bg-gray-50 border-b border-gray-200">Corridor</div>
                 )}
                 {filteredStateCodes.map((state, idx) => {
                   const c = STATE_PORTAL_CONFIGS[state]
@@ -1374,7 +1374,7 @@ export default function PortalAssistPage() {
                   return (
                     <div key={state}>
                       {showAllStatesDivider && (
-                        <div className="px-3 py-0.5 text-[10px] uppercase tracking-wide text-gray-500 bg-gray-50 border-b border-gray-200 border-t">All states</div>
+                        <div className="px-3 py-0.5 text-xs uppercase tracking-wide text-gray-500 bg-gray-50 border-b border-gray-200 border-t">All states</div>
                       )}
                       <div
                         onClick={() => {
@@ -1470,7 +1470,7 @@ export default function PortalAssistPage() {
                           <span
                             key={i}
                             onClick={() => handleStateChange(st)}
-                            className={`px-2 py-px text-[10px] rounded font-mono cursor-pointer border border-transparent ${getStatusClasses(stStatus)} ${selectedState === st ? 'ring-2 ring-offset-1 ring-black' : ''}`}
+                            className={`px-2 py-px text-xs rounded font-mono cursor-pointer border border-transparent ${getStatusClasses(stStatus)} ${selectedState === st ? 'ring-2 ring-offset-1 ring-black' : ''}`}
                             title={getStatusLabel(stStatus, st)}
                           >
                             {st}
@@ -1486,10 +1486,10 @@ export default function PortalAssistPage() {
                   </div>
 
                   {isRealRequest && (
-                    <div className="text-[10px] text-emerald-800 sm:text-emerald-700">Loaded from saved analysis</div>
+                    <div className="text-xs text-emerald-800 sm:text-emerald-700">Loaded from saved analysis</div>
                   )}
                   {!isRealRequest && request && (
-                    <div className="text-[10px] text-amber-800 sm:text-amber-700">Demo data — verify prefill in final review</div>
+                    <div className="text-xs text-amber-800 sm:text-amber-700">Demo data — verify prefill in final review</div>
                   )}
                 </div>
               )}
@@ -1729,7 +1729,7 @@ export default function PortalAssistPage() {
                           Inventory visible labels on a portal page <strong>you</strong> already
                           opened — no auto-fill, no credentials, no crawl. Full bookmarklet and
                           console snippet:{' '}
-                          <code className="text-[10px]">lib/portal-playbooks/CAPTURE.md</code>
+                          <code className="text-xs">lib/portal-playbooks/CAPTURE.md</code>
                         </p>
                         <ol className="list-decimal pl-4 space-y-0.5">
                           <li>Log into {playbook.portalName} yourself and open the form page.</li>
@@ -1737,12 +1737,12 @@ export default function PortalAssistPage() {
                           <li>
                             Snippet downloads a JSON file (and copies clipboard). Edge may save under
                             Downloads — move into{' '}
-                            <code className="text-[10px]">lib/portal-playbooks/captures/</code> if
+                            <code className="text-xs">lib/portal-playbooks/captures/</code> if
                             staging (gitignored dumps).
                           </li>
                           <li>
                             Curate into a playbook and set{' '}
-                            <code className="text-[10px]">mapsFrom</code> to TruckerOS prefill keys.
+                            <code className="text-xs">mapsFrom</code> to TruckerOS prefill keys.
                           </li>
                         </ol>
                       </div>
@@ -2282,7 +2282,7 @@ export default function PortalAssistPage() {
                                 <span className="font-mono font-semibold">{st}</span>
                               </label>
                               <span
-                                className={`text-[10px] px-1.5 py-0.5 rounded shrink-0 ${
+                                className={`text-xs px-1.5 py-0.5 rounded shrink-0 ${
                                   approved
                                     ? 'bg-emerald-700 text-white'
                                     : getStatusClasses(stStatus)
@@ -2380,7 +2380,7 @@ export default function PortalAssistPage() {
                           <ErrorDisplay message={approvalError} variant="inline" onRetry={() => setApprovalError(null)} />
                         </div>
                       )}
-                      <div className="text-[10px] text-amber-800 sm:text-amber-700 mt-2">
+                      <div className="text-xs text-amber-800 sm:text-amber-700 mt-2">
                         Sets human_approved=true on each selected state submission. No automated submit. Already
                         approved states are skipped.
                       </div>
@@ -2624,7 +2624,7 @@ export default function PortalAssistPage() {
                   }}
                   disabled={pdfUploading}
                 />
-                {pdfUploading ? 'Uploading to secure storage…' : 'Upload Permit PDF (to portal-pdfs bucket)'}
+                {pdfUploading ? 'Uploading PDF…' : 'Upload Permit PDF'}
               </label>
 
               {pdfError && <div className="mt-2"><ErrorDisplay message={pdfError} variant="inline" /></div>}

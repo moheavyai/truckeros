@@ -55,12 +55,12 @@ export default function EscortRequirementsCard({
       <div className="flex flex-wrap items-center gap-2 mb-2">
         <span className="font-semibold text-orange-900">{title}</span>
         {requiredCount > 0 && (
-          <span className="text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded bg-red-100 text-red-800 border border-red-200">
+          <span className="text-xs font-semibold uppercase tracking-wide px-2 py-0.5 rounded bg-red-100 text-red-800 border border-red-200">
             {requiredCount} required
           </span>
         )}
         {mayCount > 0 && (
-          <span className="text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">
+          <span className="text-xs font-semibold uppercase tracking-wide px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">
             {mayCount} possible
           </span>
         )}
@@ -86,7 +86,7 @@ export default function EscortRequirementsCard({
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-mono font-bold">{d.stateCode}</span>
                   <span
-                    className={`text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded ${
+                    className={`text-xs font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded ${
                       hard ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-900'
                     }`}
                   >
@@ -124,7 +124,7 @@ export default function EscortRequirementsCard({
         <div className="text-sm text-orange-800">{(fallbackStates || []).join(' → ')}</div>
       )}
 
-      <p className="mt-2 text-[11px] text-orange-900/70">
+      <p className="mt-2 text-xs text-orange-900/70">
         Confirm final escort requirements on the issued state permit. Local and city/county roads may differ from interstate rules.
       </p>
     </div>
