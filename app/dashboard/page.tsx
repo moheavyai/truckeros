@@ -1,5 +1,6 @@
 'use client'
 
+import WebsiteQuotesLink from '@/components/WebsiteQuotesLink'
 import { useEffect, useMemo, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
@@ -405,6 +406,8 @@ export default function Dashboard() {
             Get accurate, route-specific permit intelligence fast.
           </p>
         </div>
+
+        <WebsiteQuotesLink userId={user?.id} />
 
         {/* Incomplete setup CTAs (role-gated, honors guided dismiss) */}
         {setupCtas.length > 0 && (
