@@ -4,8 +4,14 @@ import { buildLoadDetails } from '@/lib/build-load-details'
 import { NextResponse } from 'next/server'
 import { POST } from './route'
 
-const mockRequireAuth = vi.fn(async () => ({ ok: true, user: { id: 'test-user-1' } }))
-const mockCheckRateLimit = vi.fn(() => null)
+const mockRequireAuth = vi.fn(
+  async (
+    ..._args: unknown[]
+  ): Promise<
+    { ok: true; user: { id: string } } | { ok: false; response: NextResponse }
+  > => ({ ok: true, user: { id: 'test-user-1' } })
+)
+const mockCheckRateLimit = vi.fn((..._args: unknown[]): NextResponse | null => null)
 
 vi.mock('@/lib/api-auth-rate-limit', () => ({
   requireAuthenticatedUser: (...args: unknown[]) => mockRequireAuth(...args),

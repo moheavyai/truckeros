@@ -194,6 +194,6 @@ describe('related permit-test input components — mobile contrast', () => {
     expect(source).toContain('placeholder:text-gray-500')
     // Resolved address keeps content contrast; coord meta is softer hint chrome
     expect(source).toMatch(/text-gray-700 sm:text-gray-600/)
-    expect(source).toMatch(/text-\[10px\] text-gray-500/)
+    expect(source).toMatch(/text-xs text-gray-500/)
   })
 })

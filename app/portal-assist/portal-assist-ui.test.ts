@@ -249,7 +249,7 @@ describe('Portal Assist mobile contrast classes', () => {
     // Hints are soft gray-500 (tone token); labels/section chrome keep gray-600 sm:gray-500
     expect(source).toMatch(/fieldHintToneClass = 'text-gray-500'/)
     expect(source).toMatch(/fieldHintClass = `text-xs \$\{fieldHintToneClass\}`/)
-    expect(source).toMatch(/fieldHintTinyClass = `text-\[10px\] \$\{fieldHintToneClass\}`/)
+    expect(source).toMatch(/fieldHintTinyClass = `text-xs \$\{fieldHintToneClass\}`/)
     expect(source).toMatch(/text-gray-600 sm:text-gray-500/)
     expect(source).toMatch(/text-gray-700 sm:text-gray-600/)
     expect(source).toMatch(/border-gray-300 sm:border-gray-200/)
