@@ -420,6 +420,15 @@ Steps:
 | IFTA | Company details, quarter, and a blank summary for miles and fuel by state unless the user enters them. | Missouri revenue website (**verify** link) |
 | IRP, inspections, insurance, driver checks, state permits | The relevant company, vehicle, or driver details, plus a checklist. For oversize permits, reuse dimensions and route from the linked permit request. | Official state website, insurer, inspection shop, or FMCSA Clearinghouse |
 
+**How Form 2290 filing works (decided Dec 30, 2026).** TruckerOS prepares the return but never files it. The IRS accepts e-filed 2290s only through IRS-authorized e-file providers (for example ExpressTruckTax or Tax2290), and becoming an authorized transmitter ourselves is a long approval and testing process that isn't worth it for a small fleet. So the flow is:
+
+1. TruckerOS fills in what it already knows: MoHeavy's EIN, name and address, tax year, and for each truck its VIN, first-use month and taxable gross weight (entered or confirmed by the user), and shows the estimated tax.
+2. The user picks an e-file provider and TruckerOS hands off the data, as a download or by prefilling the provider's form where it supports that. The user reviews, pays the tax and the provider's fee (typically about $10 to $20 per return, **verify**), and submits there.
+3. When the IRS accepts the return, the provider returns the stamped Schedule 1, usually within minutes. The user uploads it (or a later version pulls it in automatically), TruckerOS attaches it to each truck, marks the item complete, and schedules next year's reminder ahead of August 31.
+
+Later: look for a provider with a partner API that allows a direct hand-off, still with the user submitting and paying.
+
+
 Rules:
 
 - If the underlying item changes after confirmation, mark the draft as out of date and require a new review and confirmation.
