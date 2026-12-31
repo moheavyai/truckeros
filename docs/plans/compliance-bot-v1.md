@@ -426,7 +426,16 @@ Steps:
 2. The user picks an e-file provider and TruckerOS hands off the data, as a download or by prefilling the provider's form where it supports that. The user reviews, pays the tax and the provider's fee (typically about $10 to $20 per return, **verify**), and submits there.
 3. When the IRS accepts the return, the provider returns the stamped Schedule 1, usually within minutes. The user uploads it (or a later version pulls it in automatically), TruckerOS attaches it to each truck, marks the item complete, and schedules next year's reminder ahead of August 31.
 
-Later: look for a provider with a partner API that allows a direct hand-off, still with the user submitting and paying.
+**In-app filing through a partner API (decided Dec 30, 2026).** The goal is for the whole 2290 flow to happen inside TruckerOS, like a short assistant session, instead of sending the customer off to another website. Plan:
+
+- Launch with one e-file partner that offers a 2290 API. First choice: [ExpressTruckTax API](https://developers.expresstrucktax.com/) (IRS-authorized, sandbox available, custom pricing). Andre approved reaching out to them for sandbox access and pricing.
+- The customer never logs into the provider. Filings run under the TruckerOS partner account, with each customer's business and returns kept separate on the provider's side.
+- Inside TruckerOS the customer reviews the pre-filled return, sees the tax and fees, picks a payment method the provider supports for the IRS payment (for example EFTPS, direct debit, or card, **verify**), and clicks Submit. That click is the only thing that files; the bot never submits on its own.
+- TruckerOS polls or receives the IRS status, stores the stamped Schedule 1 on each truck, marks the item complete, and schedules next year.
+- Fallback: "File on another provider's site" stays as a manual option, with a downloadable data summary.
+- Not doing: driving a provider's website with the customer's own login. It breaks when the site changes, means storing customers' tax-account passwords, and likely violates the provider's terms.
+- Later: add a second API partner (for example TaxBandits) only if customers ask for a choice.
+- Open questions for the partner: pricing per return, who is the "transmitter" of record, payment options, how the Schedule 1 is delivered, and what customer consent and identity checks are required.
 
 
 Rules:
